@@ -5,8 +5,8 @@ app = Flask(__name__)
 
 
 @app.route('/hello_world')
-def test_function():
-    pass
+def hello_function():
+    return 'Hello_world!'
 
 
 @app.route('/cars')
