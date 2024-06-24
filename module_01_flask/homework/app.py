@@ -10,7 +10,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 BOOK_FILE = os.path.join(BASE_DIR, 'war_and_peace.txt')
 cars_list = ['Chevrolet', 'Renault', 'Ford', 'Lada']
 cats_list = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
-counter_visits = 0
+# TODO сделайте эти переменные константами (имя констант пишется прописными буквами). За одно помечать константы как
+#  global в функциях не придется
+
+counter_visits = 0  # TODO основной код программы должен располагаться после определения всех функций
 
 
 @app.route('/hello_world')
@@ -30,6 +33,7 @@ def cat_function():
     global cats_list
     cats = random.choice(cats_list)
     return cats
+
 
 @app.route('/get_time/now')
 def now_time_function():
@@ -53,6 +57,10 @@ def random_word_function():
 
         return letter
     letter_without_symb = re.findall(pattern='\w{1,}', string=open_book())
+    # TODO файл с книгой открывается при каждом обращении к endpoint-функции, что запрещено условием задачи. Введите ещё
+    #  одну глобальную переменную и присвойте ей список слов в основном коде программы, а в этой функции только лишь
+    #  делайте случайную выборку слова
+
     return ''.join(letter_without_symb)
 
 
