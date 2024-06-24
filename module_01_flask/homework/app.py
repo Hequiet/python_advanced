@@ -31,11 +31,12 @@ def now_time_function():
     return f'Точное время: {current_time}'
 
 
-# @app.route('/get_time/future')
-# def test_function():
-#     pass
-#
-#
+@app.route('/get_time/future')
+def future_time_function():
+    current_time_after_hour = datetime.datetime.now() + datetime.timedelta(hours= 1)
+    return f'Точное время через час будет {current_time_after_hour}'
+
+
 # @app.route('/get_random_word')
 # def test_function():
 #     pass
