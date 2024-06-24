@@ -10,6 +10,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 BOOK_FILE = os.path.join(BASE_DIR, 'war_and_peace.txt')
 cars_list = ['Chevrolet', 'Renault', 'Ford', 'Lada']
 cats_list = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
+counter_visits = 0
+
 
 @app.route('/hello_world')
 def hello_function():
@@ -54,9 +56,11 @@ def random_word_function():
     return ''.join(letter_without_symb)
 
 
-# @app.route('/counter')
-# def test_function():
-#     pass
+@app.route('/counter')
+def counter_function():
+    global counter_visits
+    counter_visits += 1
+    return str(counter_visits)
 
 
 if __name__ == '__main__':
