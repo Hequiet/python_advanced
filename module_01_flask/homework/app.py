@@ -1,10 +1,11 @@
 import datetime
+import random
 from flask import Flask
 
 app = Flask(__name__)
 
 cars_list = ['Chevrolet', 'Renault', 'Ford', 'Lada']
-
+cats_list = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
 
 @app.route('/hello_world')
 def hello_function():
@@ -18,11 +19,12 @@ def cars_function():
     return cars
 
 
-# @app.route('/cats')
-# def test_function():
-#     pass
-#
-#
+@app.route('/cats')
+def cat_function():
+    global cats_list
+    cats = random.choice(cats_list)
+    return cats
+
 # @app.route('/get_time/now')
 # def test_function():
 #     pass
