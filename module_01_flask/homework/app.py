@@ -25,11 +25,12 @@ def cat_function():
     cats = random.choice(cats_list)
     return cats
 
-# @app.route('/get_time/now')
-# def test_function():
-#     pass
-#
-#
+@app.route('/get_time/now')
+def now_time_function():
+    current_time = datetime.datetime.now()
+    return f'Точное время: {current_time}'
+
+
 # @app.route('/get_time/future')
 # def test_function():
 #     pass
