@@ -1,9 +1,13 @@
 import datetime
+import os
 import random
+import re
 from flask import Flask
 
 app = Flask(__name__)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BOOK_FILE = os.path.join(BASE_DIR, 'war_and_peace.txt')
 cars_list = ['Chevrolet', 'Renault', 'Ford', 'Lada']
 cats_list = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
 
@@ -37,11 +41,19 @@ def future_time_function():
     return f'Точное время через час будет {current_time_after_hour}'
 
 
-# @app.route('/get_random_word')
-# def test_function():
-#     pass
-#
-#
+@app.route('/get_random_word')
+def random_word_function():
+    def open_book():
+        global BOOK_FILE
+        with open(BOOK_FILE, 'r', encoding='utf-8') as book:
+            book_text = book.read()
+            letter = random.choice(list(map(str, book_text.split())))
+
+        return letter
+    letter_without_symb = re.findall(pattern='\w{1,}', string=open_book())
+    return ''.join(letter_without_symb)
+
+
 # @app.route('/counter')
 # def test_function():
 #     pass
