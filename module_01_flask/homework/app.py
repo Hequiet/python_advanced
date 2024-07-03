@@ -8,12 +8,8 @@ app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 BOOK_FILE = os.path.join(BASE_DIR, 'war_and_peace.txt')
-cars_list = ['Chevrolet', 'Renault', 'Ford', 'Lada']
-cats_list = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
-# TODO сделайте эти переменные константами (имя констант пишется прописными буквами). За одно помечать константы как
-#  global в функциях не придется
-
-counter_visits = 0  # TODO основной код программы должен располагаться после определения всех функций
+CARS_LIST = ['Chevrolet', 'Renault', 'Ford', 'Lada']
+CATS_LIST = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
 
 
 @app.route('/hello_world')
@@ -23,15 +19,13 @@ def hello_function():
 
 @app.route('/cars')
 def cars_function():
-    global cars_list
-    cars = ', '.join(cars_list)
+    cars = ', '.join(CARS_LIST)
     return cars
 
 
 @app.route('/cats')
 def cat_function():
-    global cats_list
-    cats = random.choice(cats_list)
+    cats = random.choice(CATS_LIST)
     return cats
 
 
@@ -47,20 +41,16 @@ def future_time_function():
     return f'Точное время через час будет {current_time_after_hour}'
 
 
+def open_book():
+    with open(BOOK_FILE, 'r', encoding='utf-8') as book:
+        book_text = book.read()
+        letter = list(map(str, book_text.split()))
+    return letter
+
+
 @app.route('/get_random_word')
 def random_word_function():
-    def open_book():
-        global BOOK_FILE
-        with open(BOOK_FILE, 'r', encoding='utf-8') as book:
-            book_text = book.read()
-            letter = random.choice(list(map(str, book_text.split())))
-
-        return letter
-    letter_without_symb = re.findall(pattern='\w{1,}', string=open_book())
-    # TODO файл с книгой открывается при каждом обращении к endpoint-функции, что запрещено условием задачи. Введите ещё
-    #  одну глобальную переменную и присвойте ей список слов в основном коде программы, а в этой функции только лишь
-    #  делайте случайную выборку слова
-
+    letter_without_symb = re.findall(pattern='\w{1,}', string=random.choice(word))
     return ''.join(letter_without_symb)
 
 
@@ -70,6 +60,9 @@ def counter_function():
     counter_visits += 1
     return str(counter_visits)
 
+
+counter_visits = 0
+word = open_book()
 
 if __name__ == '__main__':
     app.run(debug=True)
