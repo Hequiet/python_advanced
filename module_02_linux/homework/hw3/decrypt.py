@@ -38,7 +38,24 @@ import sys
 
 
 def decrypt(encryption: str) -> str:
-    ...
+    """
+    Функция расшифровки текста введенного пользователем
+    :param encryption: Текст введенный пользователем
+    :return: Переведенный текст
+    """
+    word: str = ''
+    count: int = 0
+    for _ in encryption:
+        if encryption:
+            word += encryption[0]
+            encryption = encryption.replace(encryption[0], '', 1)
+            if word.endswith('.') and encryption.startswith('.'):
+                word = word[:-2]
+                encryption = encryption.replace(encryption[0], '', 1)
+            elif word.endswith('.'):
+                word = word[:-1]
+            count += 1
+    return word
 
 
 if __name__ == '__main__':
