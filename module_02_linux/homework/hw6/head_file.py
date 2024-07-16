@@ -25,15 +25,30 @@ hello wo
 /home/user/module_2/docs/simple.txt 12
 hello world!
 """
-
+import os
 from flask import Flask
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 
 
 @app.route("/head_file/<int:size>/<path:relative_path>")
-def head_file(size: int, relative_path: str):
-    ...
+def head_file(size: int, relative_path: str) -> str:
+    """
+    Функция принимающая на вход количество символов которое надо прочитать и путь до файла
+    :param size: количество символов
+    :param relative_path: путь до файла
+    :return: строку с путем файла, кол-вом прочитанных символов и текстом
+    """
+    file_path = os.path.join(BASE_DIR, relative_path)
+    if os.path.isfile(file_path):
+        with open(file_path, 'r', encoding='utf-8') as file:
+            text = file.read(size)
+        return f'**{file_path}**{len(text)}<br>{text}'
+    else:
+        return 'Такого файла не существует'
 
 
 if __name__ == "__main__":
