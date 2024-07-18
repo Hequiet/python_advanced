@@ -35,10 +35,22 @@ $ echo  ‘абраа..-.кадабра’ | python3 decrypt.py
 """
 
 import sys
+import re
 
 
 def decrypt(encryption: str) -> str:
-    ...
+    """
+    Функция расшифровки текста введенного пользователем
+    :param encryption: Текст введенный пользователем
+    :return: Переведенный текст
+    """
+    while True:
+        new_message = re.sub(r'.\.\.', '', encryption)
+        if new_message == encryption:
+            break
+        encryption = new_message
+    encryption = re.sub(r'\.', '', encryption)
+    return encryption
 
 
 if __name__ == '__main__':
