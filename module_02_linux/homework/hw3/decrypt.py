@@ -35,6 +35,7 @@ $ echo  ‘абраа..-.кадабра’ | python3 decrypt.py
 """
 
 import sys
+import re
 
 
 def decrypt(encryption: str) -> str:
@@ -43,19 +44,13 @@ def decrypt(encryption: str) -> str:
     :param encryption: Текст введенный пользователем
     :return: Переведенный текст
     """
-    word: str = ''
-    count: int = 0
-    for _ in encryption:
-        if encryption:
-            word += encryption[0]
-            encryption = encryption.replace(encryption[0], '', 1)
-            if word.endswith('.') and encryption.startswith('.'):
-                word = word[:-2]
-                encryption = encryption.replace(encryption[0], '', 1)
-            elif word.endswith('.'):
-                word = word[:-1]
-            count += 1
-    return word
+    while True:
+        new_message = re.sub(r'.\.\.', '', encryption)
+        if new_message == encryption:
+            break
+        encryption = new_message
+    encryption = re.sub(r'\.', '', encryption)
+    return encryption
 
 
 if __name__ == '__main__':
