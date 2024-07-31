@@ -1,6 +1,7 @@
 import unittest
 
 from module_03_ci_culture_beginning.homework.hw3.accounting import app
+# TODO Надо также импортировать и storage, а в setUpClass проапдейтить (метод update) его словарём с тестовыми данными
 
 
 class TestAccounting(unittest.TestCase):
@@ -20,6 +21,7 @@ class TestAccounting(unittest.TestCase):
         for key, value in self.storage.items():
             response = self.app.get(self.base_url + key + '/' + str(value))
             self.assertEqual(response.status_code, 200)
+            # TODO ... и проверить не только код, но и то, что результат добавления верный. Аналогично и других тестах
 
     def test_calculate(self):
         """

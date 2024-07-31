@@ -37,3 +37,5 @@ class TestMaxNumberApp(unittest.TestCase):
                 response = self.app.get(self.base_url + username)
                 response_text = response.data.decode()
                 self.assertTrue(GREETINGS[datetime.datetime.today().weekday()] in response_text)
+        # TODO в таких случаях удобнее делать тест c self.subTest, тогда при первом неверном assert тест не завершится,
+        #  а выполнятся все "кейсы" и будет отчёт для каких значений тесты провалились, а для каких были успешны
