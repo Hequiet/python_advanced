@@ -34,8 +34,7 @@ class TestMaxNumberApp(unittest.TestCase):
         datetimes = (datetime.datetime(2012, 1, day) for day in range(1, 8))
         for i in datetimes:
             with freeze_time(i):
-                response = self.app.get(self.base_url + username)
-                response_text = response.data.decode()
-                self.assertTrue(GREETINGS[datetime.datetime.today().weekday()] in response_text)
-        # TODO в таких случаях удобнее делать тест c self.subTest, тогда при первом неверном assert тест не завершится,
-        #  а выполнятся все "кейсы" и будет отчёт для каких значений тесты провалились, а для каких были успешны
+                with self.subTest(i=i):
+                    response = self.app.get(self.base_url + username)
+                    response_text = response.data.decode()
+                    self.assertTrue(GREETINGS[datetime.datetime.today().weekday()] in response_text)
