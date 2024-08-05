@@ -27,8 +27,8 @@ class TestPerson(unittest.TestCase):
         self.assertEqual(self.person.get_address(), address)
 
     def test_is_homeless(self):
-        address = None  # TODO проверьте случай, когда при создании объекта класса Person адрес не указан (то есть
-                        #  атрибут self.address будет содержать пустую строку)
-        self.person.set_address(address)
-        self.assertTrue(self.person.is_homeless())
-        # TODO проверьте и второй вариант - когда адрес есть
+        address = ['', 'Karaganda']
+        for name in address:
+            with self.subTest(sity=name):
+                self.person.set_address(name)
+                self.assertTrue(self.person.is_homeless())

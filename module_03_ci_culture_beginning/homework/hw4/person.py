@@ -27,6 +27,7 @@ class Person:
         '''
         returns True if address is not set, false in other case
         '''
-        return self.address is None
-        # TODO пустая строка (значение по-умолчанию!) не является None, что даст
-        #  ложноотрицательный результат, используйте bool(self.address)
+        if self.address == '':
+            return True
+        else:
+            return False
