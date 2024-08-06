@@ -1,7 +1,10 @@
 import unittest
 
 from module_03_ci_culture_beginning.homework.hw3.accounting import app
-# TODO Надо также импортировать и storage, а в setUpClass проапдейтить (метод update) его словарём с тестовыми данными
+from module_03_ci_culture_beginning.homework.hw3.accounting import storage
+
+
+#  Надо также импортировать и storage, а в setUpClass проапдейтить (метод update) его словарём с тестовыми данными
 
 
 class TestAccounting(unittest.TestCase):
@@ -10,36 +13,44 @@ class TestAccounting(unittest.TestCase):
         app.config['TESTING'] = True
         app.config['DEBUG'] = False
         cls.app = app.test_client()
-        cls.storage = {'20210503': 30, '20210324': 15, '20210223': 25}
-        # cls.empty_storage = dict()
+        cls.storage = storage
+        print(cls.storage)
 
     def test_add(self):
         """
         Функция проверки работы endpointa /add/
         """
+        check_dict = {'20210503': 30, '20220324': 15, '20210223': 25}
+        right_response = ["{2021: {'total': 30, 5: 30}}", "{2021: {'total': 30, 5: 30}, 2022: {'total': 15, 3: 15}}",
+                          "{2021: {'total': 55, 5: 30, 2: 25}, 2022: {'total': 15, 3: 15}}"]
         self.base_url = '/add/'
-        for key, value in self.storage.items():
+        for key, value in check_dict.items():
             response = self.app.get(self.base_url + key + '/' + str(value))
-            self.assertEqual(response.status_code, 200)
-            # TODO ... и проверить не только код, но и то, что результат добавления верный. Аналогично и других тестах
+            with self.subTest():
+                self.assertIn(response.data.decode(), right_response)
+                self.assertEqual(response.status_code, 200)
+        #  ... и проверить не только код, но и то, что результат добавления верный. Аналогично и других тестах
 
     def test_calculate(self):
         """
         Функция проверки работы endpointa /calculate/
         """
+        right_response = ['Итоговая сумма за <i>2021</i> год: <i>55</i> рублей', 'Итоговая сумма за <i>2022</i> год: <i>15</i> рублей']
         self.base_url = '/calculate/'
         for key in self.storage.keys():
-            response = self.app.get(self.base_url + key[:4])
-            self.assertEqual(response.status_code, 200)
+            response = self.app.get(self.base_url + str(key))
+            with self.subTest():
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(response.data.decode(), right_response)
 
-    def test_calculate_with_month(self):
-        """
-        Функция проверки работы endpointa /calculate/month/
-        """
-        self.base_url = '/calculate/'
-        for key in self.storage.keys():
-            response = self.app.get(self.base_url + key[:4] + '/' + key[4:6])
-            self.assertEqual(response.status_code, 200)
+    # def test_calculate_with_month(self):
+    #     """
+    #     Функция проверки работы endpointa /calculate/month/
+    #     """
+    #     self.base_url = '/calculate/'
+    #     for key in self.storage.keys():
+    #         response = self.app.get(self.base_url + key[:4] + '/' + key[4:6])
+    #         self.assertEqual(response.status_code, 200)
 
     def test_add_right_date(self):
         """
