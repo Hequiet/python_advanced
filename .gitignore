@@ -7,6 +7,7 @@ __pycache__/
 *.so
 
 # Distribution / packaging
+
 .Python
 build/
 develop-eggs/
@@ -139,3 +140,4 @@ dmypy.json
 .swp
 
 prettifier.py
+/module_04_flask/materials/
