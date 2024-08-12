@@ -27,6 +27,9 @@ class TestRegistration(unittest.TestCase):
     }
 
     def test_right_fields(self):
+        '''
+        Функция тестирующая что все ввелось верно
+        '''
         right_message = ('Successfully registered user test@mail.ru with phone +79998884466\n'
                          '</br>Class number +79997775566')
         response = self.app.post(self.base_url, data=self.fields)
@@ -34,6 +37,9 @@ class TestRegistration(unittest.TestCase):
         self.assertEqual(response_text, right_message)
 
     def test_wrong_email(self):
+        '''
+        Функция проверяющая поле на пустоту, введение цифр и e-mail без @
+        '''
         wrong_values = ('', 55555, 'testmail.ru')
         for value in wrong_values:
             with self.subTest(value=value):
@@ -44,6 +50,9 @@ class TestRegistration(unittest.TestCase):
                 self.assertEqual(response_code, 400)
 
     def test_wrong_number(self):
+        '''
+        Функция проверяющая поле на пустоту, введение строки и чисел меньше 100_000_000 и больше 9_999_999_999
+        '''
         wrong_number = ('', '24234', 12345678999, 123456789)
         for value in wrong_number:
             with self.subTest(value=value):
@@ -54,6 +63,9 @@ class TestRegistration(unittest.TestCase):
                 self.assertEqual(response_code, 400)
 
     def test_wrong_name(self):
+        '''
+        Функция проверяющая поле на пустоту
+        '''
         wrong_name = {'name': ''}
         self.fields.update(wrong_name)
         response = self.app.post(self.base_url, data=self.fields)
@@ -61,6 +73,9 @@ class TestRegistration(unittest.TestCase):
         self.assertEqual(response_code, 400)
 
     def test_wrong_address(self):
+        '''
+        Функция проверяющая поле на пустоту
+        '''
         wrong_address = {'address': ''}
         self.fields.update(wrong_address)
         response = self.app.post(self.base_url, data=self.fields)
@@ -68,6 +83,9 @@ class TestRegistration(unittest.TestCase):
         self.assertEqual(response_code, 400)
 
     def test_wrong_index(self):
+        '''
+        Функция проверяющая поле на пустоту
+        '''
         wrong_index = {'index': ''}
         self.fields.update(wrong_index)
         response = self.app.post(self.base_url, data=self.fields)
@@ -75,6 +93,9 @@ class TestRegistration(unittest.TestCase):
         self.assertEqual(response_code, 400)
 
     def test_wrong_comment(self):
+        '''
+        Функция проверяющая поле на пустоту
+        '''
         wrong_comment = {'comment': ''}
         self.fields.update(wrong_comment)
         response = self.app.post(self.base_url, data=self.fields)
@@ -82,6 +103,9 @@ class TestRegistration(unittest.TestCase):
         self.assertEqual(response_code, 400)
 
     def test_wrong_phone2(self):
+        '''
+        Функция проверяющая поле на пустоту, введение строки и чисел меньше 100_000_000 и больше 9_999_999_999
+        '''
         wrong_number = ('', '24234', 12345678999, 123456789)
         for value in wrong_number:
             with self.subTest(value=value):

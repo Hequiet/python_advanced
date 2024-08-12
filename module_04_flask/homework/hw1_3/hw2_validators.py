@@ -14,6 +14,10 @@ def number_length(min: int = 100000000, max: int = 9999999999, message: Optional
     message = f'Range number in {min} to {max}'
 
     def _number_length(form, field):
+        '''
+        Функция проверяющая, находится ли переданное число в нужных пределах
+        :return:
+        '''
         if isinstance(field.data, int):
             if field.data < min or field.data > max:
                 raise ValidationError(message)
