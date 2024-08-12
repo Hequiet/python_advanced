@@ -14,6 +14,8 @@ class TestAccounting(unittest.TestCase):
         app.config['DEBUG'] = False
         cls.app = app.test_client()
         cls.storage = storage
+        # TODO а теперь добавьте тестовые данные:
+        cls.storage.update({'20210503': 30, '20210324': 15, '20210223': 25})
         print(cls.storage)
 
     def test_add(self):
