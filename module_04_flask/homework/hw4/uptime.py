@@ -4,15 +4,17 @@
 
 Сделать это можно с помощью команды uptime.
 """
+import subprocess
 
 from flask import Flask
 
 app = Flask(__name__)
 
-
 @app.route("/uptime", methods=['GET'])
 def uptime() -> str:
-    ...
+    boot_sys = subprocess.run(['uptime', '-p'], capture_output=True, text=True)
+    uptime = boot_sys.stdout
+    return f"Current uptime is {uptime}"
 
 
 if __name__ == '__main__':
