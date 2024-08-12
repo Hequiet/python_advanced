@@ -20,6 +20,8 @@ def number_length(min: int = 100000000, max: int = 9999999999, message: Optional
         '''
         if isinstance(field.data, int):
             if field.data < min or field.data > max:
+            # TODO В задании имелась ввиду проверка разрядности (в тексте задания "длины") числа, это значительно удобнее,
+            #  чем указывать само число, особенно если оно очень большое
                 raise ValidationError(message)
         else:
             raise ValidationError('Work only with number')
