@@ -28,7 +28,7 @@ def ps() -> str:
     resist_args_str: str = shlex.quote(args_str)
     command = subprocess.run(['ps', resist_args_str], capture_output=True, text=True)
     result = command.stdout
-    # TODO для корректного отображения текста в формате html надо заменять символы <, >, и ", используйте встроенный
+    #  для корректного отображения текста в формате html надо заменять символы <, >, и ", используйте встроенный
     #  пакет html, функцию escape, иначе текст может отображаться не так как вы ожидаете, например часть текста
     #  отбрасывается или зачеркиваться т.д.
     return html.escape(f"<pre>{result}</pre>")
