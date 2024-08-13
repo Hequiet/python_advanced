@@ -23,8 +23,11 @@ class TestAccounting(unittest.TestCase):
         Функция проверки работы endpointa /add/
         """
         check_dict = {'20210503': 30, '20220324': 15, '20210223': 25}
-        right_response = ["{2021: {'total': 30, 5: 30}}", "{2021: {'total': 30, 5: 30}, 2022: {'total': 15, 3: 15}}",
-                          "{2021: {'total': 55, 5: 30, 2: 25}, 2022: {'total': 15, 3: 15}}"]
+        right_response = ["{'20210503': 30, '20210324': 15, '20210223': 25, 2021: {'total': 30, 5: 30}}",
+                          "{'20210503': 30, '20210324': 15, '20210223': 25, 2021: "
+                          "{'total': 30, 5: 30}, 2022: {'total': 15, 3: 15}}",
+                          "{'20210503': 30, '20210324': 15, '20210223': 25, "
+                          "2021: {'total': 55, 5: 30, 2: 25}, 2022: {'total': 15, 3: 15}}"]
         self.base_url = '/add/'
         for key, value in check_dict.items():
             response = self.app.get(self.base_url + key + '/' + str(value))
@@ -37,22 +40,28 @@ class TestAccounting(unittest.TestCase):
         """
         Функция проверки работы endpointa /calculate/
         """
-        right_response = ['Итоговая сумма за <i>2021</i> год: <i>55</i> рублей', 'Итоговая сумма за <i>2022</i> год: <i>15</i> рублей']
+        check_year = (2021, 2022)
+        right_response = ['Итоговая сумма за <i>2021</i> год: <i>55</i> рублей',
+                          'Итоговая сумма за <i>2022</i> год: <i>15</i> рублей']
         self.base_url = '/calculate/'
-        for key in self.storage.keys():
+        for key in check_year:
             response = self.app.get(self.base_url + str(key))
             with self.subTest():
                 self.assertEqual(response.status_code, 200)
                 self.assertIn(response.data.decode(), right_response)
 
-    # def test_calculate_with_month(self):
-    #     """
-    #     Функция проверки работы endpointa /calculate/month/
-    #     """
-    #     self.base_url = '/calculate/'
-    #     for key in self.storage.keys():
-    #         response = self.app.get(self.base_url + key[:4] + '/' + key[4:6])
-    #         self.assertEqual(response.status_code, 200)
+    def test_calculate_with_month(self):
+        """
+        Функция проверки работы endpointa /calculate/month/
+        """
+        check_dict = {'2021': 5, '2022': 3}
+        right_response = ('За <i>5</i> месяц <i>2021</i> года потрачено: <i>30</i> рублей',
+                          'За <i>3</i> месяц <i>2022</i> года потрачено: <i>15</i> рублей')
+        self.base_url = '/calculate/'
+        for key, values in check_dict.items():
+            response = self.app.get(self.base_url + key + '/' + str(values))
+            self.assertIn(response.data.decode(), right_response)
+            self.assertEqual(response.status_code, 200)
 
     def test_add_right_date(self):
         """
