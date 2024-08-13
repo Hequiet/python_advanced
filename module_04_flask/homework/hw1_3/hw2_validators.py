@@ -10,8 +10,8 @@ from flask_wtf import FlaskForm
 from wtforms import Field, ValidationError
 
 
-def number_length(min: int = 100000000, max: int = 9999999999, message: Optional[str] = None):
-    message = f'Range number in {min} to {max}'
+def number_length(min: int = 11, max: int = 10, message: Optional[str] = None):
+    message = f'Length number in {min-1} to {max-2}'
 
     def _number_length(form, field):
         '''
@@ -19,7 +19,7 @@ def number_length(min: int = 100000000, max: int = 9999999999, message: Optional
         :return:
         '''
         if isinstance(field.data, int):
-            if field.data < min or field.data > max:
+            if min <= len(str(field.data)) <= max:
             # TODO В задании имелась ввиду проверка разрядности (в тексте задания "длины") числа, это значительно удобнее,
             #  чем указывать само число, особенно если оно очень большое
                 raise ValidationError(message)
@@ -30,15 +30,15 @@ def number_length(min: int = 100000000, max: int = 9999999999, message: Optional
 
 
 class NumberLength:
-    def __init__(self, min: int = 100000000, max: int = 9999999999, message: Optional[str] = None):
+    def __init__(self, min: int = 11, max: int = 12, message: Optional[str] = None):
         self.min = min
         self.max = max
-        message = f'Range number in {self.min} to {self.max}'
+        message = f'Length number in {self.min-1} to {self.max-2}'
         self.message = message
 
     def __call__(self, form, field):
         if isinstance(field.data, int):
-            if field.data < self.min or field.data > self.max:
+            if self.min <= len(str(field.data)) <= self.max:
                 raise ValidationError(self.message)
         else:
             raise ValidationError('Work only with number')

@@ -20,7 +20,7 @@ app = Flask(__name__)
 
 class RegistrationForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Email()])
-    phone = IntegerField(validators=[InputRequired(), number_length(max=9999999999)])
+    phone = IntegerField(validators=[InputRequired(), number_length(max=12)])
     name = StringField(validators=[InputRequired()])
     address = StringField(validators=[InputRequired()])
     index = IntegerField(validators=[InputRequired()])
