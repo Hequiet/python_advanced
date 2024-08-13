@@ -8,14 +8,30 @@
 /ps?arg=a&arg=u&arg=x
 """
 
-from flask import Flask
+import shlex
+import subprocess
+from typing import List
+from flask import Flask, request
+import re
+import html
 
 app = Flask(__name__)
 
 
 @app.route("/ps", methods=["GET"])
 def ps() -> str:
-    ...
+    '''
+    Функция для получения результатов работы команды ps с пользовательскими аргументами
+    '''
+    args: List[str] = request.args.getlist('arg')
+    args_str: str = ''.join(args)
+    resist_args_str: str = shlex.quote(args_str)
+    command = subprocess.run(['ps', resist_args_str], capture_output=True, text=True)
+    result = command.stdout
+    #  для корректного отображения текста в формате html надо заменять символы <, >, и ", используйте встроенный
+    #  пакет html, функцию escape, иначе текст может отображаться не так как вы ожидаете, например часть текста
+    #  отбрасывается или зачеркиваться т.д.
+    return html.escape(f"<pre>{result}</pre>")
 
 
 if __name__ == "__main__":
