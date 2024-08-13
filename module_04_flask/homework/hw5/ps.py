@@ -12,6 +12,8 @@ import shlex
 import subprocess
 from typing import List
 from flask import Flask, request
+import re
+import html
 
 app = Flask(__name__)
 
@@ -29,7 +31,7 @@ def ps() -> str:
     # TODO для корректного отображения текста в формате html надо заменять символы <, >, и ", используйте встроенный
     #  пакет html, функцию escape, иначе текст может отображаться не так как вы ожидаете, например часть текста
     #  отбрасывается или зачеркиваться т.д.
-    return f'<pre>{result}</pre>'
+    return html.escape(f"<pre>{result}</pre>")
 
 
 if __name__ == "__main__":
