@@ -36,6 +36,7 @@ def get_pids(port: int) -> List[int]:
     list_pid: str = res.stdout
     if list_pid != '':
         find_pid = re.search(r'\d{4} ' + getpass.getuser(), list_pid)
+        # TODO не верно, надо брать число целиком - всё значение ячейки из второй колонки, а не только 4 числа
         pids.append(int(find_pid.group()[:4]))
         return pids
     else:
