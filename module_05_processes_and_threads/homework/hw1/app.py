@@ -10,8 +10,12 @@
 которая на вход принимает порт и запускает по нему сервер. Если порт будет занят,
 она должна найти процесс по этому порту, завершить его и попытаться запустить сервер ещё раз.
 """
-from typing import List
 
+import os
+import signal
+import subprocess
+from typing import List
+import shlex
 from flask import Flask
 
 app = Flask(__name__)
@@ -25,10 +29,14 @@ def get_pids(port: int) -> List[int]:
     """
     if not isinstance(port, int):
         raise ValueError
-
+    command = 'lsof -i :5000'
     pids: List[int] = []
-    ...
+    res = subprocess.run(shlex.split(command), capture_output=True)
+    list_pid: str = res.stdout.decode().splitlines()[1:]
+    for numb_pids in list_pid:
+        pids.append(int(numb_pids.split()[1]))
     return pids
+
 
 
 def free_port(port: int) -> None:
@@ -37,7 +45,13 @@ def free_port(port: int) -> None:
     @param port: порт
     """
     pids: List[int] = get_pids(port)
-    ...
+    if len(pids) == 0:
+        print('Нет занятых портов')
+    else:
+        print(f'Убиваем процесс номер {pids[0]}')
+        x = pids[0]
+        os.kill(x, signal.SIGKILL)
+        subprocess.run(['sleep', '1'])
 
 
 def run(port: int) -> None:
