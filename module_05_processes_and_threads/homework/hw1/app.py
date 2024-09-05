@@ -10,9 +10,8 @@
 которая на вход принимает порт и запускает по нему сервер. Если порт будет занят,
 она должна найти процесс по этому порту, завершить его и попытаться запустить сервер ещё раз.
 """
-import getpass
+
 import os
-import re
 import signal
 import subprocess
 from typing import List
@@ -32,15 +31,12 @@ def get_pids(port: int) -> List[int]:
         raise ValueError
     command = 'lsof -i :5000'
     pids: List[int] = []
-    res = subprocess.run(shlex.split(command), capture_output=True, text=True)
-    list_pid: str = res.stdout
-    if list_pid != '':
-        find_pid = re.search(r'\d{4} ' + getpass.getuser(), list_pid)
-        # TODO не верно, надо брать число целиком - всё значение ячейки из второй колонки, а не только 4 числа
-        pids.append(int(find_pid.group()[:4]))
-        return pids
-    else:
-        return pids
+    res = subprocess.run(shlex.split(command), capture_output=True)
+    list_pid: str = res.stdout.decode().splitlines()[1:]
+    for numb_pids in list_pid:
+        pids.append(int(numb_pids.split()[1]))
+    return pids
+
 
 
 def free_port(port: int) -> None:
