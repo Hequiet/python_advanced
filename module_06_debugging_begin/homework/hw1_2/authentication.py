@@ -15,6 +15,7 @@
 а возвращает булево значение, которое показывает, является ли пароль хорошим по новым стандартам безопасности.
 """
 
+import re
 import getpass
 import hashlib
 import logging
@@ -22,8 +23,32 @@ import logging
 logger = logging.getLogger("password_checker")
 
 
+def words_file() -> list:
+    """
+    Функция читающая файл и выбирающая слова в которых больше 4 символов с последующим добавлением их в список
+    :return: список слов больше 4 символов
+    """
+    with open('/usr/share/dict/words', 'r') as file:
+        words = file.read().split()
+        list_words = list()
+        for word in words:
+            if len(word) > 4:
+                list_words.append(word)
+    return list_words
+
+
 def is_strong_password(password: str) -> bool:
-    return True
+    """
+    Функция проверки пароля на сложность. Если в пароле есть слово из списка слов words,
+    то функция возвращает True
+    :param password: Пароль введенный пользователем
+    :return: True
+    """
+    logger.debug("Начало is_strong_password")
+    for word in words:
+        if re.search(pattern=word, string=password):
+            logger.debug(f"Находится совпадение в пароле. {word}")
+            return True
 
 
 def input_and_check_password() -> bool:
@@ -55,7 +80,7 @@ if __name__ == "__main__":
     logger.info("Вы пытаетесь аутентифицироваться в Skillbox")
     count_number: int = 3
     logger.info(f"У вас есть {count_number} попыток")
-
+    words = words_file()
     while count_number > 0:
         if input_and_check_password():
             exit(0)
