@@ -8,6 +8,7 @@
 """
 import logging
 import random
+import re
 from typing import List
 
 logger = logging.getLogger(__name__)
@@ -22,7 +23,7 @@ def get_data_line(sz: int) -> List[int]:
 
 
 def measure_me(nums: List[int]) -> List[List[int]]:
-    logger.debug("Enter measure_me")
+    logger.info("Enter measure_me")
     results = []
     nums.sort()
 
@@ -54,13 +55,41 @@ def measure_me(nums: List[int]) -> List[List[int]]:
 
                     right -= 1
 
-    logger.debug("Leave measure_me")
+    logger.info("Leave measure_me")
 
     return results
 
 
+def time_count() -> str:
+    """
+    Функция открывающая файл логов, достающая из него время, разносящая времени по двум списками входа и выхода
+     из функции по парно, затем вычитает один список из другого и суммирует разницу.
+    :return: Строку с результатом вычисления
+    """
+    with open('measure_me.log', 'r', encoding='utf-8') as file:
+        a = file.read().split()
+        enter_list: list = list()
+        leave_list: list = list()
+        count: int = 1
+        for elem in a:
+            if re.search(r'\d{2}:\d{2}:\d{2},\d{3}', elem):
+                if count == 1:
+                    enter_list.append(float(elem[6:].replace(',', '.')))
+                    count += 1
+                else:
+                    leave_list.append(float(elem[6:].replace(',', '.')))
+                    count -= 1
+    count_time: float = float()
+    for m, n in zip(enter_list, leave_list):
+        b = n - m
+        count_time += round(b, 4)
+    logger.info(f'Время выполнения функции {round(count_time, 4)}')
+    return f'Время выполнения функции {round(count_time, 4)}'
+
+
 if __name__ == "__main__":
-    logging.basicConfig(level="DEBUG")
+    logging.basicConfig(level="INFO", filename='measure_me.log', filemode='w', format='%(asctime)s %(message)s')
     for it in range(15):
         data_line = get_data_line(10 ** 3)
         measure_me(data_line)
+    print(time_count())
