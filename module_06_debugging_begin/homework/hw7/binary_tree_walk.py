@@ -18,6 +18,7 @@ def restore_tree(path_to_log_file: str) -> BinaryTreeNode:
 import itertools
 import logging
 import random
+import re
 from collections import deque
 from dataclasses import dataclass
 from typing import Optional
@@ -71,7 +72,23 @@ def get_tree(max_depth: int, level: int = 1) -> Optional[BinaryTreeNode]:
 
 
 def restore_tree(path_to_log_file: str) -> BinaryTreeNode:
-    pass
+    tree_dict = dict()
+    with open(path_to_log_file, 'r', encoding='utf-8') as log_file:
+        for line in log_file.readlines():
+            if 'left' in line:
+                numbs = re.findall(r'\d+', line)
+                if len(tree_dict) == 0:
+                    tree_dict[numbs[0]] = BinaryTreeNode(val=numbs[0])
+                tree_dict[numbs[1]] = BinaryTreeNode(val=numbs[1])
+                tree_dict[numbs[0]].left = tree_dict[numbs[1]]
+            elif 'right' in line:
+                numbs = re.findall(r'\d+', line)
+                if len(tree_dict) == 0:
+                    tree_dict[numbs[0]] = BinaryTreeNode(val=numbs[0])
+                tree_dict[numbs[1]] = BinaryTreeNode(val=numbs[1])
+                tree_dict[numbs[0]].right = tree_dict[numbs[1]]
+
+    return f'Корень: {next(iter(tree_dict.values()))}'
 
 
 if __name__ == "__main__":
@@ -79,7 +96,9 @@ if __name__ == "__main__":
         level=logging.DEBUG,
         format="%(levelname)s:%(message)s",
         filename="walk_log_4.txt",
+        filemode= 'w'
     )
 
     root = get_tree(7)
     walk(root)
+    print(restore_tree('walk_log_4.txt'))
