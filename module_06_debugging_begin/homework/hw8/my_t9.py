@@ -17,11 +17,25 @@
 Напишите функцию my_t9, которая принимает на вход строку, состоящую из цифр 2–9,
 и возвращает список слов английского языка, которые можно получить из этой последовательности цифр.
 """
+import re
 from typing import List
+
+T9_KEY = {2: 'abc', 3: 'def', 4: 'ghi', 5: 'jkl', 6: 'mno', 7: 'pqrs', 8: 'tuv', 9: 'wxyz'}
 
 
 def my_t9(input_numbers: str) -> List[str]:
-    ...
+    '''
+    Функция считывает слова из файла, затем переводит введенные цифры в наборы букв по которым необходимо искать,
+    затем создается паттерн для поиска через регулярные выражения и далее ищется в списке слов из файли.
+    :param input_numbers: Введенное число
+    :return: Список слов подходящих паттерну
+    '''
+    with open('/usr/share/dict/words', 'r') as file:
+        words = file.read().split()
+    numb_letters_2 = ['[' + T9_KEY[int(numb)] + ']' for numb in list(input_numbers)]
+    pattern = '^' + ''.join(numb_letters_2) + '$'
+    list_word = [word for word in words if re.search(pattern, word.lower())]
+    return list_word
 
 
 if __name__ == '__main__':
