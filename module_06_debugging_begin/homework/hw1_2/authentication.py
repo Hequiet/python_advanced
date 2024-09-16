@@ -45,11 +45,13 @@ def is_strong_password(password: str) -> bool:
     :return: True
     """
     logger.debug("Начало is_strong_password")
-    for word in words:
+    for word in words:  # TODO использовать в функции глобальные переменные это антипаттерн, передавайте все данные
+                        #  через параметры
         if re.search(pattern=word, string=password):
             logger.debug(f"Находится совпадение в пароле. {word}")
             return True
-
+    # TODO можно уменьшить количество итераций, если регэкспами найти все "слова" в пароле (по факту, все комбинации
+    #  подстрок из букв) и проверить их вхождение в words
 
 def input_and_check_password() -> bool:
     logger.debug("Начало input_and_check_password")

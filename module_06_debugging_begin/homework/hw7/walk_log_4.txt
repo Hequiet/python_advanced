@@ -1,111 +1,253 @@
-INFO:Visiting <BinaryTreeNode[396981]>
-DEBUG:<BinaryTreeNode[396981]> right is not empty. Adding <BinaryTreeNode[396980]> to the queue
-INFO:Visiting <BinaryTreeNode[396980]>
-DEBUG:<BinaryTreeNode[396980]> left is not empty. Adding <BinaryTreeNode[396954]> to the queue
-DEBUG:<BinaryTreeNode[396980]> right is not empty. Adding <BinaryTreeNode[396979]> to the queue
-INFO:Visiting <BinaryTreeNode[396954]>
-DEBUG:<BinaryTreeNode[396954]> left is not empty. Adding <BinaryTreeNode[396939]> to the queue
-DEBUG:<BinaryTreeNode[396954]> right is not empty. Adding <BinaryTreeNode[396953]> to the queue
-INFO:Visiting <BinaryTreeNode[396979]>
-DEBUG:<BinaryTreeNode[396979]> left is not empty. Adding <BinaryTreeNode[396967]> to the queue
-DEBUG:<BinaryTreeNode[396979]> right is not empty. Adding <BinaryTreeNode[396978]> to the queue
-INFO:Visiting <BinaryTreeNode[396939]>
-DEBUG:<BinaryTreeNode[396939]> left is not empty. Adding <BinaryTreeNode[396932]> to the queue
-DEBUG:<BinaryTreeNode[396939]> right is not empty. Adding <BinaryTreeNode[396938]> to the queue
-INFO:Visiting <BinaryTreeNode[396953]>
-DEBUG:<BinaryTreeNode[396953]> left is not empty. Adding <BinaryTreeNode[396945]> to the queue
-DEBUG:<BinaryTreeNode[396953]> right is not empty. Adding <BinaryTreeNode[396952]> to the queue
-INFO:Visiting <BinaryTreeNode[396967]>
-DEBUG:<BinaryTreeNode[396967]> left is not empty. Adding <BinaryTreeNode[396960]> to the queue
-DEBUG:<BinaryTreeNode[396967]> right is not empty. Adding <BinaryTreeNode[396966]> to the queue
-INFO:Visiting <BinaryTreeNode[396978]>
-DEBUG:<BinaryTreeNode[396978]> left is not empty. Adding <BinaryTreeNode[396974]> to the queue
-DEBUG:<BinaryTreeNode[396978]> right is not empty. Adding <BinaryTreeNode[396977]> to the queue
-INFO:Visiting <BinaryTreeNode[396932]>
-DEBUG:<BinaryTreeNode[396932]> left is not empty. Adding <BinaryTreeNode[396928]> to the queue
-DEBUG:<BinaryTreeNode[396932]> right is not empty. Adding <BinaryTreeNode[396931]> to the queue
-INFO:Visiting <BinaryTreeNode[396938]>
-DEBUG:<BinaryTreeNode[396938]> left is not empty. Adding <BinaryTreeNode[396934]> to the queue
-DEBUG:<BinaryTreeNode[396938]> right is not empty. Adding <BinaryTreeNode[396937]> to the queue
-INFO:Visiting <BinaryTreeNode[396945]>
-DEBUG:<BinaryTreeNode[396945]> left is not empty. Adding <BinaryTreeNode[396941]> to the queue
-DEBUG:<BinaryTreeNode[396945]> right is not empty. Adding <BinaryTreeNode[396944]> to the queue
-INFO:Visiting <BinaryTreeNode[396952]>
-DEBUG:<BinaryTreeNode[396952]> left is not empty. Adding <BinaryTreeNode[396948]> to the queue
-DEBUG:<BinaryTreeNode[396952]> right is not empty. Adding <BinaryTreeNode[396951]> to the queue
-INFO:Visiting <BinaryTreeNode[396960]>
-DEBUG:<BinaryTreeNode[396960]> left is not empty. Adding <BinaryTreeNode[396957]> to the queue
-DEBUG:<BinaryTreeNode[396960]> right is not empty. Adding <BinaryTreeNode[396959]> to the queue
-INFO:Visiting <BinaryTreeNode[396966]>
-DEBUG:<BinaryTreeNode[396966]> left is not empty. Adding <BinaryTreeNode[396963]> to the queue
-DEBUG:<BinaryTreeNode[396966]> right is not empty. Adding <BinaryTreeNode[396965]> to the queue
-INFO:Visiting <BinaryTreeNode[396974]>
-DEBUG:<BinaryTreeNode[396974]> left is not empty. Adding <BinaryTreeNode[396970]> to the queue
-DEBUG:<BinaryTreeNode[396974]> right is not empty. Adding <BinaryTreeNode[396973]> to the queue
-INFO:Visiting <BinaryTreeNode[396977]>
-DEBUG:<BinaryTreeNode[396977]> right is not empty. Adding <BinaryTreeNode[396976]> to the queue
-INFO:Visiting <BinaryTreeNode[396928]>
-DEBUG:<BinaryTreeNode[396928]> left is not empty. Adding <BinaryTreeNode[396926]> to the queue
-DEBUG:<BinaryTreeNode[396928]> right is not empty. Adding <BinaryTreeNode[396927]> to the queue
-INFO:Visiting <BinaryTreeNode[396931]>
-DEBUG:<BinaryTreeNode[396931]> left is not empty. Adding <BinaryTreeNode[396929]> to the queue
-DEBUG:<BinaryTreeNode[396931]> right is not empty. Adding <BinaryTreeNode[396930]> to the queue
-INFO:Visiting <BinaryTreeNode[396934]>
-DEBUG:<BinaryTreeNode[396934]> right is not empty. Adding <BinaryTreeNode[396933]> to the queue
-INFO:Visiting <BinaryTreeNode[396937]>
-DEBUG:<BinaryTreeNode[396937]> left is not empty. Adding <BinaryTreeNode[396935]> to the queue
-DEBUG:<BinaryTreeNode[396937]> right is not empty. Adding <BinaryTreeNode[396936]> to the queue
-INFO:Visiting <BinaryTreeNode[396941]>
-DEBUG:<BinaryTreeNode[396941]> right is not empty. Adding <BinaryTreeNode[396940]> to the queue
-INFO:Visiting <BinaryTreeNode[396944]>
-DEBUG:<BinaryTreeNode[396944]> left is not empty. Adding <BinaryTreeNode[396942]> to the queue
-DEBUG:<BinaryTreeNode[396944]> right is not empty. Adding <BinaryTreeNode[396943]> to the queue
-INFO:Visiting <BinaryTreeNode[396948]>
-DEBUG:<BinaryTreeNode[396948]> left is not empty. Adding <BinaryTreeNode[396946]> to the queue
-DEBUG:<BinaryTreeNode[396948]> right is not empty. Adding <BinaryTreeNode[396947]> to the queue
-INFO:Visiting <BinaryTreeNode[396951]>
-DEBUG:<BinaryTreeNode[396951]> left is not empty. Adding <BinaryTreeNode[396949]> to the queue
-DEBUG:<BinaryTreeNode[396951]> right is not empty. Adding <BinaryTreeNode[396950]> to the queue
-INFO:Visiting <BinaryTreeNode[396957]>
-DEBUG:<BinaryTreeNode[396957]> left is not empty. Adding <BinaryTreeNode[396955]> to the queue
-DEBUG:<BinaryTreeNode[396957]> right is not empty. Adding <BinaryTreeNode[396956]> to the queue
-INFO:Visiting <BinaryTreeNode[396959]>
-DEBUG:<BinaryTreeNode[396959]> right is not empty. Adding <BinaryTreeNode[396958]> to the queue
-INFO:Visiting <BinaryTreeNode[396963]>
-DEBUG:<BinaryTreeNode[396963]> left is not empty. Adding <BinaryTreeNode[396961]> to the queue
-DEBUG:<BinaryTreeNode[396963]> right is not empty. Adding <BinaryTreeNode[396962]> to the queue
-INFO:Visiting <BinaryTreeNode[396965]>
-DEBUG:<BinaryTreeNode[396965]> right is not empty. Adding <BinaryTreeNode[396964]> to the queue
-INFO:Visiting <BinaryTreeNode[396970]>
-DEBUG:<BinaryTreeNode[396970]> left is not empty. Adding <BinaryTreeNode[396968]> to the queue
-DEBUG:<BinaryTreeNode[396970]> right is not empty. Adding <BinaryTreeNode[396969]> to the queue
-INFO:Visiting <BinaryTreeNode[396973]>
-DEBUG:<BinaryTreeNode[396973]> left is not empty. Adding <BinaryTreeNode[396971]> to the queue
-DEBUG:<BinaryTreeNode[396973]> right is not empty. Adding <BinaryTreeNode[396972]> to the queue
-INFO:Visiting <BinaryTreeNode[396976]>
-DEBUG:<BinaryTreeNode[396976]> right is not empty. Adding <BinaryTreeNode[396975]> to the queue
-INFO:Visiting <BinaryTreeNode[396926]>
-INFO:Visiting <BinaryTreeNode[396927]>
-INFO:Visiting <BinaryTreeNode[396929]>
-INFO:Visiting <BinaryTreeNode[396930]>
-INFO:Visiting <BinaryTreeNode[396933]>
-INFO:Visiting <BinaryTreeNode[396935]>
-INFO:Visiting <BinaryTreeNode[396936]>
-INFO:Visiting <BinaryTreeNode[396940]>
-INFO:Visiting <BinaryTreeNode[396942]>
-INFO:Visiting <BinaryTreeNode[396943]>
-INFO:Visiting <BinaryTreeNode[396946]>
-INFO:Visiting <BinaryTreeNode[396947]>
-INFO:Visiting <BinaryTreeNode[396949]>
-INFO:Visiting <BinaryTreeNode[396950]>
-INFO:Visiting <BinaryTreeNode[396955]>
-INFO:Visiting <BinaryTreeNode[396956]>
-INFO:Visiting <BinaryTreeNode[396958]>
-INFO:Visiting <BinaryTreeNode[396961]>
-INFO:Visiting <BinaryTreeNode[396962]>
-INFO:Visiting <BinaryTreeNode[396964]>
-INFO:Visiting <BinaryTreeNode[396968]>
-INFO:Visiting <BinaryTreeNode[396969]>
-INFO:Visiting <BinaryTreeNode[396971]>
-INFO:Visiting <BinaryTreeNode[396972]>
-INFO:Visiting <BinaryTreeNode[396975]>
+INFO:Visiting <BinaryTreeNode[535116]>
+DEBUG:<BinaryTreeNode[535116]> left is not empty. Adding <BinaryTreeNode[535052]> to the queue
+DEBUG:<BinaryTreeNode[535116]> right is not empty. Adding <BinaryTreeNode[535115]> to the queue
+INFO:Visiting <BinaryTreeNode[535052]>
+DEBUG:<BinaryTreeNode[535052]> left is not empty. Adding <BinaryTreeNode[535020]> to the queue
+DEBUG:<BinaryTreeNode[535052]> right is not empty. Adding <BinaryTreeNode[535051]> to the queue
+INFO:Visiting <BinaryTreeNode[535115]>
+DEBUG:<BinaryTreeNode[535115]> left is not empty. Adding <BinaryTreeNode[535083]> to the queue
+DEBUG:<BinaryTreeNode[535115]> right is not empty. Adding <BinaryTreeNode[535114]> to the queue
+INFO:Visiting <BinaryTreeNode[535020]>
+DEBUG:<BinaryTreeNode[535020]> left is not empty. Adding <BinaryTreeNode[535004]> to the queue
+DEBUG:<BinaryTreeNode[535020]> right is not empty. Adding <BinaryTreeNode[535019]> to the queue
+INFO:Visiting <BinaryTreeNode[535051]>
+DEBUG:<BinaryTreeNode[535051]> left is not empty. Adding <BinaryTreeNode[535035]> to the queue
+DEBUG:<BinaryTreeNode[535051]> right is not empty. Adding <BinaryTreeNode[535050]> to the queue
+INFO:Visiting <BinaryTreeNode[535083]>
+DEBUG:<BinaryTreeNode[535083]> left is not empty. Adding <BinaryTreeNode[535067]> to the queue
+DEBUG:<BinaryTreeNode[535083]> right is not empty. Adding <BinaryTreeNode[535082]> to the queue
+INFO:Visiting <BinaryTreeNode[535114]>
+DEBUG:<BinaryTreeNode[535114]> left is not empty. Adding <BinaryTreeNode[535098]> to the queue
+DEBUG:<BinaryTreeNode[535114]> right is not empty. Adding <BinaryTreeNode[535113]> to the queue
+INFO:Visiting <BinaryTreeNode[535004]>
+DEBUG:<BinaryTreeNode[535004]> left is not empty. Adding <BinaryTreeNode[534996]> to the queue
+DEBUG:<BinaryTreeNode[535004]> right is not empty. Adding <BinaryTreeNode[535003]> to the queue
+INFO:Visiting <BinaryTreeNode[535019]>
+DEBUG:<BinaryTreeNode[535019]> left is not empty. Adding <BinaryTreeNode[535011]> to the queue
+DEBUG:<BinaryTreeNode[535019]> right is not empty. Adding <BinaryTreeNode[535018]> to the queue
+INFO:Visiting <BinaryTreeNode[535035]>
+DEBUG:<BinaryTreeNode[535035]> left is not empty. Adding <BinaryTreeNode[535027]> to the queue
+DEBUG:<BinaryTreeNode[535035]> right is not empty. Adding <BinaryTreeNode[535034]> to the queue
+INFO:Visiting <BinaryTreeNode[535050]>
+DEBUG:<BinaryTreeNode[535050]> left is not empty. Adding <BinaryTreeNode[535042]> to the queue
+DEBUG:<BinaryTreeNode[535050]> right is not empty. Adding <BinaryTreeNode[535049]> to the queue
+INFO:Visiting <BinaryTreeNode[535067]>
+DEBUG:<BinaryTreeNode[535067]> left is not empty. Adding <BinaryTreeNode[535059]> to the queue
+DEBUG:<BinaryTreeNode[535067]> right is not empty. Adding <BinaryTreeNode[535066]> to the queue
+INFO:Visiting <BinaryTreeNode[535082]>
+DEBUG:<BinaryTreeNode[535082]> left is not empty. Adding <BinaryTreeNode[535074]> to the queue
+DEBUG:<BinaryTreeNode[535082]> right is not empty. Adding <BinaryTreeNode[535081]> to the queue
+INFO:Visiting <BinaryTreeNode[535098]>
+DEBUG:<BinaryTreeNode[535098]> left is not empty. Adding <BinaryTreeNode[535090]> to the queue
+DEBUG:<BinaryTreeNode[535098]> right is not empty. Adding <BinaryTreeNode[535097]> to the queue
+INFO:Visiting <BinaryTreeNode[535113]>
+DEBUG:<BinaryTreeNode[535113]> left is not empty. Adding <BinaryTreeNode[535105]> to the queue
+DEBUG:<BinaryTreeNode[535113]> right is not empty. Adding <BinaryTreeNode[535112]> to the queue
+INFO:Visiting <BinaryTreeNode[534996]>
+DEBUG:<BinaryTreeNode[534996]> left is not empty. Adding <BinaryTreeNode[534992]> to the queue
+DEBUG:<BinaryTreeNode[534996]> right is not empty. Adding <BinaryTreeNode[534995]> to the queue
+INFO:Visiting <BinaryTreeNode[535003]>
+DEBUG:<BinaryTreeNode[535003]> left is not empty. Adding <BinaryTreeNode[534999]> to the queue
+DEBUG:<BinaryTreeNode[535003]> right is not empty. Adding <BinaryTreeNode[535002]> to the queue
+INFO:Visiting <BinaryTreeNode[535011]>
+DEBUG:<BinaryTreeNode[535011]> left is not empty. Adding <BinaryTreeNode[535007]> to the queue
+DEBUG:<BinaryTreeNode[535011]> right is not empty. Adding <BinaryTreeNode[535010]> to the queue
+INFO:Visiting <BinaryTreeNode[535018]>
+DEBUG:<BinaryTreeNode[535018]> left is not empty. Adding <BinaryTreeNode[535014]> to the queue
+DEBUG:<BinaryTreeNode[535018]> right is not empty. Adding <BinaryTreeNode[535017]> to the queue
+INFO:Visiting <BinaryTreeNode[535027]>
+DEBUG:<BinaryTreeNode[535027]> left is not empty. Adding <BinaryTreeNode[535023]> to the queue
+DEBUG:<BinaryTreeNode[535027]> right is not empty. Adding <BinaryTreeNode[535026]> to the queue
+INFO:Visiting <BinaryTreeNode[535034]>
+DEBUG:<BinaryTreeNode[535034]> left is not empty. Adding <BinaryTreeNode[535030]> to the queue
+DEBUG:<BinaryTreeNode[535034]> right is not empty. Adding <BinaryTreeNode[535033]> to the queue
+INFO:Visiting <BinaryTreeNode[535042]>
+DEBUG:<BinaryTreeNode[535042]> left is not empty. Adding <BinaryTreeNode[535038]> to the queue
+DEBUG:<BinaryTreeNode[535042]> right is not empty. Adding <BinaryTreeNode[535041]> to the queue
+INFO:Visiting <BinaryTreeNode[535049]>
+DEBUG:<BinaryTreeNode[535049]> left is not empty. Adding <BinaryTreeNode[535045]> to the queue
+DEBUG:<BinaryTreeNode[535049]> right is not empty. Adding <BinaryTreeNode[535048]> to the queue
+INFO:Visiting <BinaryTreeNode[535059]>
+DEBUG:<BinaryTreeNode[535059]> left is not empty. Adding <BinaryTreeNode[535055]> to the queue
+DEBUG:<BinaryTreeNode[535059]> right is not empty. Adding <BinaryTreeNode[535058]> to the queue
+INFO:Visiting <BinaryTreeNode[535066]>
+DEBUG:<BinaryTreeNode[535066]> left is not empty. Adding <BinaryTreeNode[535062]> to the queue
+DEBUG:<BinaryTreeNode[535066]> right is not empty. Adding <BinaryTreeNode[535065]> to the queue
+INFO:Visiting <BinaryTreeNode[535074]>
+DEBUG:<BinaryTreeNode[535074]> left is not empty. Adding <BinaryTreeNode[535070]> to the queue
+DEBUG:<BinaryTreeNode[535074]> right is not empty. Adding <BinaryTreeNode[535073]> to the queue
+INFO:Visiting <BinaryTreeNode[535081]>
+DEBUG:<BinaryTreeNode[535081]> left is not empty. Adding <BinaryTreeNode[535077]> to the queue
+DEBUG:<BinaryTreeNode[535081]> right is not empty. Adding <BinaryTreeNode[535080]> to the queue
+INFO:Visiting <BinaryTreeNode[535090]>
+DEBUG:<BinaryTreeNode[535090]> left is not empty. Adding <BinaryTreeNode[535086]> to the queue
+DEBUG:<BinaryTreeNode[535090]> right is not empty. Adding <BinaryTreeNode[535089]> to the queue
+INFO:Visiting <BinaryTreeNode[535097]>
+DEBUG:<BinaryTreeNode[535097]> left is not empty. Adding <BinaryTreeNode[535093]> to the queue
+DEBUG:<BinaryTreeNode[535097]> right is not empty. Adding <BinaryTreeNode[535096]> to the queue
+INFO:Visiting <BinaryTreeNode[535105]>
+DEBUG:<BinaryTreeNode[535105]> left is not empty. Adding <BinaryTreeNode[535101]> to the queue
+DEBUG:<BinaryTreeNode[535105]> right is not empty. Adding <BinaryTreeNode[535104]> to the queue
+INFO:Visiting <BinaryTreeNode[535112]>
+DEBUG:<BinaryTreeNode[535112]> left is not empty. Adding <BinaryTreeNode[535108]> to the queue
+DEBUG:<BinaryTreeNode[535112]> right is not empty. Adding <BinaryTreeNode[535111]> to the queue
+INFO:Visiting <BinaryTreeNode[534992]>
+DEBUG:<BinaryTreeNode[534992]> left is not empty. Adding <BinaryTreeNode[534990]> to the queue
+DEBUG:<BinaryTreeNode[534992]> right is not empty. Adding <BinaryTreeNode[534991]> to the queue
+INFO:Visiting <BinaryTreeNode[534995]>
+DEBUG:<BinaryTreeNode[534995]> left is not empty. Adding <BinaryTreeNode[534993]> to the queue
+DEBUG:<BinaryTreeNode[534995]> right is not empty. Adding <BinaryTreeNode[534994]> to the queue
+INFO:Visiting <BinaryTreeNode[534999]>
+DEBUG:<BinaryTreeNode[534999]> left is not empty. Adding <BinaryTreeNode[534997]> to the queue
+DEBUG:<BinaryTreeNode[534999]> right is not empty. Adding <BinaryTreeNode[534998]> to the queue
+INFO:Visiting <BinaryTreeNode[535002]>
+DEBUG:<BinaryTreeNode[535002]> left is not empty. Adding <BinaryTreeNode[535000]> to the queue
+DEBUG:<BinaryTreeNode[535002]> right is not empty. Adding <BinaryTreeNode[535001]> to the queue
+INFO:Visiting <BinaryTreeNode[535007]>
+DEBUG:<BinaryTreeNode[535007]> left is not empty. Adding <BinaryTreeNode[535005]> to the queue
+DEBUG:<BinaryTreeNode[535007]> right is not empty. Adding <BinaryTreeNode[535006]> to the queue
+INFO:Visiting <BinaryTreeNode[535010]>
+DEBUG:<BinaryTreeNode[535010]> left is not empty. Adding <BinaryTreeNode[535008]> to the queue
+DEBUG:<BinaryTreeNode[535010]> right is not empty. Adding <BinaryTreeNode[535009]> to the queue
+INFO:Visiting <BinaryTreeNode[535014]>
+DEBUG:<BinaryTreeNode[535014]> left is not empty. Adding <BinaryTreeNode[535012]> to the queue
+DEBUG:<BinaryTreeNode[535014]> right is not empty. Adding <BinaryTreeNode[535013]> to the queue
+INFO:Visiting <BinaryTreeNode[535017]>
+DEBUG:<BinaryTreeNode[535017]> left is not empty. Adding <BinaryTreeNode[535015]> to the queue
+DEBUG:<BinaryTreeNode[535017]> right is not empty. Adding <BinaryTreeNode[535016]> to the queue
+INFO:Visiting <BinaryTreeNode[535023]>
+DEBUG:<BinaryTreeNode[535023]> left is not empty. Adding <BinaryTreeNode[535021]> to the queue
+DEBUG:<BinaryTreeNode[535023]> right is not empty. Adding <BinaryTreeNode[535022]> to the queue
+INFO:Visiting <BinaryTreeNode[535026]>
+DEBUG:<BinaryTreeNode[535026]> left is not empty. Adding <BinaryTreeNode[535024]> to the queue
+DEBUG:<BinaryTreeNode[535026]> right is not empty. Adding <BinaryTreeNode[535025]> to the queue
+INFO:Visiting <BinaryTreeNode[535030]>
+DEBUG:<BinaryTreeNode[535030]> left is not empty. Adding <BinaryTreeNode[535028]> to the queue
+DEBUG:<BinaryTreeNode[535030]> right is not empty. Adding <BinaryTreeNode[535029]> to the queue
+INFO:Visiting <BinaryTreeNode[535033]>
+DEBUG:<BinaryTreeNode[535033]> left is not empty. Adding <BinaryTreeNode[535031]> to the queue
+DEBUG:<BinaryTreeNode[535033]> right is not empty. Adding <BinaryTreeNode[535032]> to the queue
+INFO:Visiting <BinaryTreeNode[535038]>
+DEBUG:<BinaryTreeNode[535038]> left is not empty. Adding <BinaryTreeNode[535036]> to the queue
+DEBUG:<BinaryTreeNode[535038]> right is not empty. Adding <BinaryTreeNode[535037]> to the queue
+INFO:Visiting <BinaryTreeNode[535041]>
+DEBUG:<BinaryTreeNode[535041]> left is not empty. Adding <BinaryTreeNode[535039]> to the queue
+DEBUG:<BinaryTreeNode[535041]> right is not empty. Adding <BinaryTreeNode[535040]> to the queue
+INFO:Visiting <BinaryTreeNode[535045]>
+DEBUG:<BinaryTreeNode[535045]> left is not empty. Adding <BinaryTreeNode[535043]> to the queue
+DEBUG:<BinaryTreeNode[535045]> right is not empty. Adding <BinaryTreeNode[535044]> to the queue
+INFO:Visiting <BinaryTreeNode[535048]>
+DEBUG:<BinaryTreeNode[535048]> left is not empty. Adding <BinaryTreeNode[535046]> to the queue
+DEBUG:<BinaryTreeNode[535048]> right is not empty. Adding <BinaryTreeNode[535047]> to the queue
+INFO:Visiting <BinaryTreeNode[535055]>
+DEBUG:<BinaryTreeNode[535055]> left is not empty. Adding <BinaryTreeNode[535053]> to the queue
+DEBUG:<BinaryTreeNode[535055]> right is not empty. Adding <BinaryTreeNode[535054]> to the queue
+INFO:Visiting <BinaryTreeNode[535058]>
+DEBUG:<BinaryTreeNode[535058]> left is not empty. Adding <BinaryTreeNode[535056]> to the queue
+DEBUG:<BinaryTreeNode[535058]> right is not empty. Adding <BinaryTreeNode[535057]> to the queue
+INFO:Visiting <BinaryTreeNode[535062]>
+DEBUG:<BinaryTreeNode[535062]> left is not empty. Adding <BinaryTreeNode[535060]> to the queue
+DEBUG:<BinaryTreeNode[535062]> right is not empty. Adding <BinaryTreeNode[535061]> to the queue
+INFO:Visiting <BinaryTreeNode[535065]>
+DEBUG:<BinaryTreeNode[535065]> left is not empty. Adding <BinaryTreeNode[535063]> to the queue
+DEBUG:<BinaryTreeNode[535065]> right is not empty. Adding <BinaryTreeNode[535064]> to the queue
+INFO:Visiting <BinaryTreeNode[535070]>
+DEBUG:<BinaryTreeNode[535070]> left is not empty. Adding <BinaryTreeNode[535068]> to the queue
+DEBUG:<BinaryTreeNode[535070]> right is not empty. Adding <BinaryTreeNode[535069]> to the queue
+INFO:Visiting <BinaryTreeNode[535073]>
+DEBUG:<BinaryTreeNode[535073]> left is not empty. Adding <BinaryTreeNode[535071]> to the queue
+DEBUG:<BinaryTreeNode[535073]> right is not empty. Adding <BinaryTreeNode[535072]> to the queue
+INFO:Visiting <BinaryTreeNode[535077]>
+DEBUG:<BinaryTreeNode[535077]> left is not empty. Adding <BinaryTreeNode[535075]> to the queue
+DEBUG:<BinaryTreeNode[535077]> right is not empty. Adding <BinaryTreeNode[535076]> to the queue
+INFO:Visiting <BinaryTreeNode[535080]>
+DEBUG:<BinaryTreeNode[535080]> left is not empty. Adding <BinaryTreeNode[535078]> to the queue
+DEBUG:<BinaryTreeNode[535080]> right is not empty. Adding <BinaryTreeNode[535079]> to the queue
+INFO:Visiting <BinaryTreeNode[535086]>
+DEBUG:<BinaryTreeNode[535086]> left is not empty. Adding <BinaryTreeNode[535084]> to the queue
+DEBUG:<BinaryTreeNode[535086]> right is not empty. Adding <BinaryTreeNode[535085]> to the queue
+INFO:Visiting <BinaryTreeNode[535089]>
+DEBUG:<BinaryTreeNode[535089]> left is not empty. Adding <BinaryTreeNode[535087]> to the queue
+DEBUG:<BinaryTreeNode[535089]> right is not empty. Adding <BinaryTreeNode[535088]> to the queue
+INFO:Visiting <BinaryTreeNode[535093]>
+DEBUG:<BinaryTreeNode[535093]> left is not empty. Adding <BinaryTreeNode[535091]> to the queue
+DEBUG:<BinaryTreeNode[535093]> right is not empty. Adding <BinaryTreeNode[535092]> to the queue
+INFO:Visiting <BinaryTreeNode[535096]>
+DEBUG:<BinaryTreeNode[535096]> left is not empty. Adding <BinaryTreeNode[535094]> to the queue
+DEBUG:<BinaryTreeNode[535096]> right is not empty. Adding <BinaryTreeNode[535095]> to the queue
+INFO:Visiting <BinaryTreeNode[535101]>
+DEBUG:<BinaryTreeNode[535101]> left is not empty. Adding <BinaryTreeNode[535099]> to the queue
+DEBUG:<BinaryTreeNode[535101]> right is not empty. Adding <BinaryTreeNode[535100]> to the queue
+INFO:Visiting <BinaryTreeNode[535104]>
+DEBUG:<BinaryTreeNode[535104]> left is not empty. Adding <BinaryTreeNode[535102]> to the queue
+DEBUG:<BinaryTreeNode[535104]> right is not empty. Adding <BinaryTreeNode[535103]> to the queue
+INFO:Visiting <BinaryTreeNode[535108]>
+DEBUG:<BinaryTreeNode[535108]> left is not empty. Adding <BinaryTreeNode[535106]> to the queue
+DEBUG:<BinaryTreeNode[535108]> right is not empty. Adding <BinaryTreeNode[535107]> to the queue
+INFO:Visiting <BinaryTreeNode[535111]>
+DEBUG:<BinaryTreeNode[535111]> left is not empty. Adding <BinaryTreeNode[535109]> to the queue
+DEBUG:<BinaryTreeNode[535111]> right is not empty. Adding <BinaryTreeNode[535110]> to the queue
+INFO:Visiting <BinaryTreeNode[534990]>
+INFO:Visiting <BinaryTreeNode[534991]>
+INFO:Visiting <BinaryTreeNode[534993]>
+INFO:Visiting <BinaryTreeNode[534994]>
+INFO:Visiting <BinaryTreeNode[534997]>
+INFO:Visiting <BinaryTreeNode[534998]>
+INFO:Visiting <BinaryTreeNode[535000]>
+INFO:Visiting <BinaryTreeNode[535001]>
+INFO:Visiting <BinaryTreeNode[535005]>
+INFO:Visiting <BinaryTreeNode[535006]>
+INFO:Visiting <BinaryTreeNode[535008]>
+INFO:Visiting <BinaryTreeNode[535009]>
+INFO:Visiting <BinaryTreeNode[535012]>
+INFO:Visiting <BinaryTreeNode[535013]>
+INFO:Visiting <BinaryTreeNode[535015]>
+INFO:Visiting <BinaryTreeNode[535016]>
+INFO:Visiting <BinaryTreeNode[535021]>
+INFO:Visiting <BinaryTreeNode[535022]>
+INFO:Visiting <BinaryTreeNode[535024]>
+INFO:Visiting <BinaryTreeNode[535025]>
+INFO:Visiting <BinaryTreeNode[535028]>
+INFO:Visiting <BinaryTreeNode[535029]>
+INFO:Visiting <BinaryTreeNode[535031]>
+INFO:Visiting <BinaryTreeNode[535032]>
+INFO:Visiting <BinaryTreeNode[535036]>
+INFO:Visiting <BinaryTreeNode[535037]>
+INFO:Visiting <BinaryTreeNode[535039]>
+INFO:Visiting <BinaryTreeNode[535040]>
+INFO:Visiting <BinaryTreeNode[535043]>
+INFO:Visiting <BinaryTreeNode[535044]>
+INFO:Visiting <BinaryTreeNode[535046]>
+INFO:Visiting <BinaryTreeNode[535047]>
+INFO:Visiting <BinaryTreeNode[535053]>
+INFO:Visiting <BinaryTreeNode[535054]>
+INFO:Visiting <BinaryTreeNode[535056]>
+INFO:Visiting <BinaryTreeNode[535057]>
+INFO:Visiting <BinaryTreeNode[535060]>
+INFO:Visiting <BinaryTreeNode[535061]>
+INFO:Visiting <BinaryTreeNode[535063]>
+INFO:Visiting <BinaryTreeNode[535064]>
+INFO:Visiting <BinaryTreeNode[535068]>
+INFO:Visiting <BinaryTreeNode[535069]>
+INFO:Visiting <BinaryTreeNode[535071]>
+INFO:Visiting <BinaryTreeNode[535072]>
+INFO:Visiting <BinaryTreeNode[535075]>
+INFO:Visiting <BinaryTreeNode[535076]>
+INFO:Visiting <BinaryTreeNode[535078]>
+INFO:Visiting <BinaryTreeNode[535079]>
+INFO:Visiting <BinaryTreeNode[535084]>
+INFO:Visiting <BinaryTreeNode[535085]>
+INFO:Visiting <BinaryTreeNode[535087]>
+INFO:Visiting <BinaryTreeNode[535088]>
+INFO:Visiting <BinaryTreeNode[535091]>
+INFO:Visiting <BinaryTreeNode[535092]>
+INFO:Visiting <BinaryTreeNode[535094]>
+INFO:Visiting <BinaryTreeNode[535095]>
+INFO:Visiting <BinaryTreeNode[535099]>
+INFO:Visiting <BinaryTreeNode[535100]>
+INFO:Visiting <BinaryTreeNode[535102]>
+INFO:Visiting <BinaryTreeNode[535103]>
+INFO:Visiting <BinaryTreeNode[535106]>
+INFO:Visiting <BinaryTreeNode[535107]>
+INFO:Visiting <BinaryTreeNode[535109]>
+INFO:Visiting <BinaryTreeNode[535110]>

@@ -14,7 +14,6 @@ class TestRedirect(unittest.TestCase):
             self.assertEqual('Hello stdout.txt\n', file.read())
         with open('stderr_test.txt', 'r') as file:
             self.assertIn('Exception: Hello stderr.txt', file.read())
-
     def test_stderr(self):
         with open('stderr_test.txt', 'w') as file_err:
             with Redirect(stderr=file_err):
