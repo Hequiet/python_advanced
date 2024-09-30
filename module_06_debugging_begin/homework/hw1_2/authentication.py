@@ -37,7 +37,7 @@ def words_file() -> list:
     return list_words
 
 
-def is_strong_password(password: str) -> bool:
+def is_strong_password(password: str, words: list) -> bool:
     """
     Функция проверки пароля на сложность. Если в пароле есть слово из списка слов words,
     то функция возвращает True
@@ -45,22 +45,21 @@ def is_strong_password(password: str) -> bool:
     :return: True
     """
     logger.debug("Начало is_strong_password")
-    for word in words:  # TODO использовать в функции глобальные переменные это антипаттерн, передавайте все данные
-                        #  через параметры
+    for word in words:
         if re.search(pattern=word, string=password):
             logger.debug(f"Находится совпадение в пароле. {word}")
             return True
     # TODO можно уменьшить количество итераций, если регэкспами найти все "слова" в пароле (по факту, все комбинации
     #  подстрок из букв) и проверить их вхождение в words
 
-def input_and_check_password() -> bool:
+def input_and_check_password(words) -> bool:
     logger.debug("Начало input_and_check_password")
     password: str = getpass.getpass()
 
     if not password:
         logger.warning("Вы ввели пустой пароль.")
         return False
-    elif is_strong_password(password):
+    elif is_strong_password(password, words):
         logger.warning("Вы ввели слишком слабый пароль")
         return False
 
@@ -84,7 +83,7 @@ if __name__ == "__main__":
     logger.info(f"У вас есть {count_number} попыток")
     words = words_file()
     while count_number > 0:
-        if input_and_check_password():
+        if input_and_check_password(words):
             exit(0)
         count_number -= 1
 
