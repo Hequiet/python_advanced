@@ -1,7 +1,11 @@
 
 from typing import Union, Callable
 from operator import sub, mul, truediv, add
+import logging
 
+from module_07_logging_part_2.materials.big_application.workers.worker3 import logger
+
+utils_logger = logging.getLogger('utils')
 
 OPERATORS = {
     '+': add,
@@ -19,11 +23,13 @@ def string_to_operator(value: str) -> Callable[[Numeric, Numeric], Numeric]:
     :param value: basic arithmetic function
     """
     if not isinstance(value, str):
-        print("wrong operator type", value)
+        logging.exception('wrong operator type')
+        # print("wrong operator type", value)
         raise ValueError("wrong operator type")
 
     if value not in OPERATORS:
-        print("wrong operator value", value)
+        utils_logger.error('wrong operator value')
+        # print("wrong operator value", value)
         raise ValueError("wrong operator value")
 
     return OPERATORS[value]
