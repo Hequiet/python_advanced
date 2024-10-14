@@ -58,7 +58,7 @@ dict_config = {
     "loggers": {
         "module_logger": {
             "level": "DEBUG",
-            "handlers": ["console"],
+            "handlers": ["console", "file"],
         }
     }
 }
