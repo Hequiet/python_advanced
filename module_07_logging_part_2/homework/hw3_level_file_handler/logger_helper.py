@@ -20,7 +20,11 @@ class LevelFileHandler(logging.Handler):
             self.file_name = 'calc_debug.log'
         with open(self.file_name, self.mode, encoding='utf-8') as file:
             file.write(message + '\n')
-
+        # TODO На самом деле уровней сообщений намного больше, поэтому, чтобы не дублировать код, имя файла лога
+        #  эффективнее формировать динамически с учетом "уровня" записи:
+        #  "<base_name>_<level>.log"
+        #  где base_name передается через параметр при создании вашего хенлера, а уровень можно получить из объекта записи:
+        #  level = record.levelname.lower()
 def get_logger(name):
     logging.basicConfig(
         format='%(levelname)s | %(name)s | %(asctime)s | %(lineno)d | %(message)s',

@@ -20,6 +20,7 @@ class LevelFileHandler(logging.Handler):
 
 
 dict_config = {
+    # TODO надо добавить и тот самый "RotatingFileHandler" который требуется в задании
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
