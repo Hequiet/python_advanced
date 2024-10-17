@@ -21,10 +21,9 @@ class LevelFileHandler(logging.Handler):
 
 class ASCIIChecker(logging.Filter):
     def filter(self, record: logging.LogRecord):
-        if record.msg.isascii():  # TODO условный не нужен совсем, просто верните результат работы метода
-            return True
-        else:
-            return False
+        if record.msg.isascii():
+            return record
+
 
 
 dict_config = {
@@ -51,6 +50,7 @@ dict_config = {
             "()": LevelFileHandler,
             "level": "DEBUG",
             "formatter": "base",
+            "filters": ["ascii_filter"],
             "file_name": "customlogfile.log",
             "mode": "a"
         }

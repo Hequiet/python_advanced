@@ -11,11 +11,8 @@ class LevelFileHandler(logging.Handler):
 
     def emit(self, record: logging.LogRecord)-> None:
         message = self.format(record)
-        if record.levelname == 'ERROR':
-            self.file_name = 'calc_error.log'
-        elif record.levelname == 'DEBUG':
-            self.file_name = 'calc_debug.log'
-        with open(self.file_name, self.mode, encoding='utf-8') as file:
+        level = record.levelname.lower()
+        with open(f'calc_{level}.log', self.mode, encoding='utf-8') as file:
             file.write(message + '\n')
 
 
