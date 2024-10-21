@@ -1,10 +1,17 @@
 import sys
+import logging
+from xxlimited_35 import error
+
 from utils import string_to_operator
 
 
-def calc(args):
-    print("Arguments: ", args)
+logger = logging.getLogger('app')
+error_loger = logging.getLogger('app.error_loger')
+logger.setLevel('INFO')
+error_loger.setLevel('ERROR')
 
+def calc(args):
+    logger.info(f'Arguments: {args}')
     num_1 = args[0]
     operator = args[1]
     num_2 = args[2]
@@ -12,23 +19,24 @@ def calc(args):
     try:
         num_1 = float(num_1)
     except ValueError as e:
-        print("Error while converting number 1")
-        print(e)
+        error_loger.error(msg=f'Error while converting number 1 {e}')
+
 
     try:
         num_2 = float(num_2)
     except ValueError as e:
-        print("Error while converting number 1")
-        print(e)
+        error_loger.error(msg=f'Error while converting number 2 {e}')
+
 
     operator_func = string_to_operator(operator)
 
     result = operator_func(num_1, num_2)
 
-    print("Result: ", result)
-    print(f"{num_1} {operator} {num_2} = {result}")
+    logger.info(f'Result: {result}')
+    logger.info(f'{num_1} {operator} {num_2} = {result}')
 
 
 if __name__ == '__main__':
+    logging.basicConfig(level='DEBUG')
     # calc(sys.argv[1:])
-    calc('2+3')
+    calc('2-3')
