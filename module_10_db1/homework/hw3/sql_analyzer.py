@@ -50,7 +50,6 @@ def triple_intersection(cursor: sqlite3) -> None:
 if __name__ == '__main__':
     with sqlite3.connect("hw_3_database.db") as conn:
         cursor = conn.cursor()
-        print(cursor)
         record_counter(cursor)
         unique_entries(cursor)
         intersect_records(cursor)
