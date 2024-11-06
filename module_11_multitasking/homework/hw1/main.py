@@ -8,6 +8,17 @@ logging.basicConfig(level='INFO')
 logger: logging.Logger = logging.getLogger(__name__)
 
 
+class Grab:
+    def __init__(self, hand):
+        self.hand = hand
+
+    def __enter__(self):
+        self.hand.acquire()
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.hand.release()
+
+
 class Philosopher(threading.Thread):
     running: bool = True
 
@@ -21,19 +32,13 @@ class Philosopher(threading.Thread):
             logger.info(f'Philosopher {self.name} start thinking.')
             time.sleep(random.randint(1, 10))
             logger.info(f'Philosopher {self.name} is hungry.')
-            try:
-                self.left_fork.acquire()
+            with Grab(self.left_fork) as grab:
                 logger.info(f'Philosopher {self.name} acquired left fork')
                 if self.right_fork.locked():
                     continue
-                try:
-                    self.right_fork.acquire()
+                with Grab(self.right_fork) as grab:
                     logger.info(f'Philosopher {self.name} acquired right fork')
                     self.dining()
-                finally:
-                    self.right_fork.release()
-            finally:
-                self.left_fork.release()
 
     def dining(self) -> None:
         logger.info(f'Philosopher {self.name} starts eating.')
