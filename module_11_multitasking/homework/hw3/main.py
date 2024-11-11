@@ -6,8 +6,8 @@ import time
 from typing import List
 
 
-SITS: int = 100
-TOTAL_TICKETS: int = 0
+SITS: int = 90
+TOTAL_TICKETS: int = 10
 LOCK = Lock()
 logging.basicConfig(level=logging.INFO)
 logger: logging.Logger = logging.getLogger(__name__)
