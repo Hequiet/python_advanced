@@ -1,14 +1,37 @@
 import logging
 import random
 import threading
+from threading import Lock
 import time
 from typing import List
 
-TOTAL_TICKETS: int = 10
 
+SITS: int = 90
+TOTAL_TICKETS: int = 10
+LOCK = Lock()
 logging.basicConfig(level=logging.INFO)
 logger: logging.Logger = logging.getLogger(__name__)
 
+
+class Director(threading.Thread):
+    def __init__(self, semaphore: threading.Semaphore) -> None:
+        super().__init__()
+        self.lock = semaphore
+        logger.info('Director started work')
+
+    def run(self):
+        global TOTAL_TICKETS, SITS
+        while SITS:
+            if TOTAL_TICKETS < 4:
+                with self.lock:
+                    new_ticket = 10 - TOTAL_TICKETS
+                    if new_ticket > SITS:
+                        new_ticket = SITS
+                    TOTAL_TICKETS += new_ticket
+                    SITS -= new_ticket
+                    logger.info(f'Director print {new_ticket} ticket')
+                    logger.info(f'Left {SITS} sits')
+        logger.info('Director stop printing')
 
 class Seller(threading.Thread):
 
@@ -37,6 +60,8 @@ class Seller(threading.Thread):
 
 def main() -> None:
     semaphore: threading.Semaphore = threading.Semaphore()
+    director = Director(semaphore=semaphore)
+    director.start()
     sellers: List[Seller] = []
     for _ in range(4):
         seller = Seller(semaphore)
