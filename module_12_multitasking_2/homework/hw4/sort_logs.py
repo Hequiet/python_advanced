@@ -48,6 +48,10 @@ def stamp_in_def():
         stamp = datetime.now().timestamp()
         req = requests.get(f'http://127.0.0.1:8080/timestamp/{str(stamp)}')
         logger.info(f'{stamp} {req.text}')
+        # TODO Сейчас записи пишут в лог (в файл) каждый раз при поступлении новой записи, а это противоречит заданию.
+        #  Воркер пусть складывает всё в очередь (это специальный объект класса Queue из библиотеки multiproceccing). После
+        #  завершения работы всех воркеров надо ОДИН раз записать всё, что накоплено в очереди в файл лога.
+
         if timeout < time.time():
             break
         time.sleep(1)

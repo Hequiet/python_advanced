@@ -16,6 +16,8 @@ BASE_URL = 'https://swapi.dev/'
 
 def get_person(numb_person):
     try:
+        # TODO прежде чем получать данные из ответа, стоит проверить код ответа, и только если запрос успешен -
+        #  уже тогда получать данные
         response = requests.get(f'{BASE_URL}api/people/{numb_person}').json()
         person = (response['name'], numb_person, response['birth_year'], response['gender'])
         return person
