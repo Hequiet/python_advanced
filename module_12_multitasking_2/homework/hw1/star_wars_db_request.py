@@ -5,25 +5,28 @@ import logging
 from multiprocessing.pool import ThreadPool
 from typing import List, Tuple
 from multiprocessing import Pool, cpu_count
+import requests
+
 
 logging.basicConfig(level='INFO')
 logger: logging.Logger = logging.getLogger(__name__)
 
-import requests
+
 
 BASE_URL = 'https://swapi.dev/'
 
 
 def get_person(numb_person):
-    try:
-        # TODO прежде чем получать данные из ответа, стоит проверить код ответа, и только если запрос успешен -
-        #  уже тогда получать данные
-        response = requests.get(f'{BASE_URL}api/people/{numb_person}').json()
-        person = (response['name'], numb_person, response['birth_year'], response['gender'])
-        return person
-    except KeyError:
-        person = ('Ошибка ключа', numb_person, 'Ошибка ключа', 'Ошибка ключа')
-        return person
+    if requests.get(BASE_URL).status_code == 200:
+        try:
+            response = requests.get(f'{BASE_URL}api/people/{numb_person}').json()
+            person = (response['name'], numb_person, response['birth_year'], response['gender'])
+            return person
+        except KeyError:
+            person = ('Ошибка ключа', numb_person, 'Ошибка ключа', 'Ошибка ключа')
+            return person
+    else:
+        return 'Нет подключения', 200
 
 
 def db_write(cursor, persons, name) -> None:
