@@ -17,19 +17,17 @@ BASE_URL = 'https://swapi.dev/'
 
 
 def get_person(numb_person):
-    if requests.get(BASE_URL).status_code == 200:
+    response = requests.get(f'{BASE_URL}api/people/{numb_person}')
+    if response.status_code == 200:
         try:
-            response = requests.get(f'{BASE_URL}api/people/{numb_person}').json()
-            # TODO Всё же не поняли. В строке выше сразу из результата запроса пытаетесь получить некие json-данные, но
-            #  ведь именно этот запрос и может не сработать (вернуть 404, 500 или ещё что-то). Поэтому сначала делаем
-            #  запрос, потом смотрит на код ответа, и если он 200, то только после этого извлекаем из него данные.
+            response = response.json()
             person = (response['name'], numb_person, response['birth_year'], response['gender'])
             return person
         except KeyError:
             person = ('Ошибка ключа', numb_person, 'Ошибка ключа', 'Ошибка ключа')
             return person
     else:
-        return 'Нет подключения', 200
+        raise ConnectionError('Ошибка подключения', response.status_code)
 
 
 def db_write(cursor, persons, name) -> None:
