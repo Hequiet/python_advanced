@@ -23,7 +23,7 @@ def hack() -> None:
             VALUES ('first_part', 'second_part');
         ALTER TABLE table_users
         ADD COLUMN test;
-        """)
+        """)  # TODO после sql-иньекции надо закомментировать код с помощью "--" чтобы последующий код не слома синтаксис запроса
     register(username, password)
 
 

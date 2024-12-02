@@ -31,8 +31,19 @@ def check_if_vaccine_has_spoiled(
           GROUP BY truck_number)
     WHERE sum_count >= 3
     """)
+    # TODO в SQL есть инструкция BETWEEN, c ней всё проще:
+    #  SELECT
+    #     EXISTS (
+    #         SELECT
+    #             1
+    #         FROM
+    #             `table_truck_with_vaccine`
+    #         WHERE
+    #             `truck_number` = ?
+    #           AND (`temperature_in_celsius` BETWEEN 16 AND 20) = 0
+    #     )
     truck_list = remake_list(result_truck.fetchall())
-    if truck_number in truck_list:
+    if truck_number in truck_list:  # TODO просто верните результат действия оператора in: return truck_number in truck_list
         return True
     else:
         return False
