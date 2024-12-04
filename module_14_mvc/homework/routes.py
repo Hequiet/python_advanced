@@ -1,7 +1,8 @@
-from flask import Flask, render_template
+import flask
+from flask import Flask, render_template, request, url_for, redirect
 from typing import List
 
-from models import init_db, get_all_books, DATA
+from models import init_db, get_all_books, DATA, add_book
 
 app: Flask = Flask(__name__)
 
@@ -37,9 +38,15 @@ def all_books() -> str:
     )
 
 
-@app.route('/books/form')
+@app.route('/books/form', methods=['GET', 'POST'])
 def get_books_form() -> str:
-    return render_template('add_book.html')
+    if request.method == 'POST':
+        title = request.form.get('book_title')
+        author = request.form.get('author_name')
+        add_book(title=title, author=author)
+        return redirect(url_for('all_books'), 301)
+    else:
+        return render_template('add_book.html')
 
 
 if __name__ == '__main__':
