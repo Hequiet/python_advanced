@@ -1,8 +1,16 @@
 import flask
 from flask import Flask, render_template, request, url_for, redirect
 from typing import List
+from flask_wtf import FlaskForm
+from wtforms import StringField
+from wtforms.validators import InputRequired
+
 
 from models import init_db, get_all_books, DATA, add_book
+
+class RegistrationForm(FlaskForm):
+    author = StringField(validators=[InputRequired()])
+    title = StringField(validators=[InputRequired()])
 
 app: Flask = Flask(__name__)
 
@@ -40,10 +48,11 @@ def all_books() -> str:
 
 @app.route('/books/form', methods=['GET', 'POST'])
 def get_books_form() -> str:
+    form = RegistrationForm()
     if request.method == 'POST':
-        title = request.form.get('book_title')
-        author = request.form.get('author_name')
-        add_book(title=title, author=author)
+        if form.validate_on_submit():
+            title, author = form.title.data, form.author.data
+            add_book(title=title, author=author)
         return redirect(url_for('all_books'), 301)
     else:
         return render_template('add_book.html')
@@ -51,4 +60,5 @@ def get_books_form() -> str:
 
 if __name__ == '__main__':
     init_db(DATA)
+    app.config["WTF_CSRF_ENABLED"] = False
     app.run(debug=True)
