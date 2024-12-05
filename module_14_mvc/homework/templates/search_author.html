@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-style-10">
+    <h1>Search author<span>Search your favorite author in DB</span></h1>
+    <form action="/books/search" method="post">
+        <div class="section"><span>1</span>Author full name</div>
+        <div class="inner-wrap">
+            <label>Author full name<input type="text" name="author"/></label>
+        </div>
+
+        <div class="button-section">
+            <input type="submit" name="Search"/>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -6,11 +6,15 @@ from wtforms import StringField
 from wtforms.validators import InputRequired
 
 
-from models import init_db, get_all_books, DATA, add_book
+from models import init_db, get_all_books, DATA, add_book, search
 
 class RegistrationForm(FlaskForm):
     author = StringField(validators=[InputRequired()])
     title = StringField(validators=[InputRequired()])
+
+class RegistrationForms(FlaskForm):
+    author = StringField(validators=[InputRequired()])
+
 
 app: Flask = Flask(__name__)
 
@@ -57,6 +61,19 @@ def get_books_form() -> str:
     else:
         return render_template('add_book.html')
 
+
+@app.route('/books/search', methods=['GET', 'POST'])
+def author_search():
+    form = RegistrationForms()
+    if request.method == 'POST':
+        if form.validate_on_submit():
+            author = form.author.data
+            return render_template(
+            'index.html',
+            books=search(author),
+            )
+    else:
+        return render_template('search_author.html')
 
 if __name__ == '__main__':
     init_db(DATA)

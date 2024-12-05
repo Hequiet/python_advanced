@@ -71,3 +71,14 @@ def add_book(title: str, author: str) -> None:
         VALUES (?, ?)
         """, (title, author))
 
+
+
+def search(author) -> List[Book]:
+    with sqlite3.connect('table_books.db') as conn:
+        cursor: sqlite3.Cursor = conn.cursor()
+        cursor.execute(f"""
+        SELECT * FROM 'table_books'
+        WHERE author LIKE '%{author}%'
+        """)
+        return [Book(*row) for row in cursor.fetchall()]
+
