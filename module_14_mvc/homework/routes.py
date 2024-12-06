@@ -77,6 +77,7 @@ def author_search():
 
 @app.route('/books/<int:id_book>')
 def count_search_books(id_book):
+    # TODO это должно быть представление детального представления книги по её id
     search_count()
     return f"Privet {id_book}"
 
