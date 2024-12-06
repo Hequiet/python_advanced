@@ -6,7 +6,7 @@ from wtforms import StringField
 from wtforms.validators import InputRequired
 
 
-from models import init_db, get_all_books, DATA, add_book, search
+from models import init_db, get_all_books, DATA, add_book, search, search_count
 
 class RegistrationForm(FlaskForm):
     author = StringField(validators=[InputRequired()])
@@ -74,6 +74,11 @@ def author_search():
             )
     else:
         return render_template('search_author.html')
+
+@app.route('/books/<int:id_book>')
+def count_search_books(id_book):
+    search_count()
+    return f"Privet {id_book}"
 
 if __name__ == '__main__':
     init_db(DATA)
