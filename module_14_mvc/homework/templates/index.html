@@ -18,19 +18,23 @@
         <th>ID</th>
         <th>Title</th>
         <th>Author</th>
+        <th>Number of requests</th>
     </tr>
     </thead>
     <tbody>
     {% for book in books %}
     <tr>
         <td>
-            {{ book.id }}
+            <a href="http://localhost:5000/books/{{book.id}}">{{ book.id }}</a>
         </td>
         <td>
             {{ book.title }}
         </td>
         <td>
             {{ book.author }}
+        </td>
+        <td>
+            {{ book.count }}
         </td>
     </tr>
     {% endfor %}
@@ -39,6 +43,10 @@
 {% else %}
 <h2> Sorry, no books in DB.</h2>
 {% endif %}
-
+<a href="http://localhost:5000/books/form" title="Добавление книги">Go to adding a book</a>
+<br>
+<a href="http://localhost:5000/books/search" title="Поиск по автору">Go to searching a author</a>
+<br>
+<a href="http://localhost:5000/books" title="Выйти в общий список">Go to all books</a>
 </body>
 </html>

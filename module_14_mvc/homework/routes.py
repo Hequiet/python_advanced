@@ -1,7 +1,21 @@
-from flask import Flask, render_template
+import flask
+from flask import Flask, render_template, request, url_for, redirect
 from typing import List
+from flask_wtf import FlaskForm
+from wtforms import StringField
+from wtforms.validators import InputRequired
 
-from models import init_db, get_all_books, DATA
+from models import init_db, get_all_books, DATA, add_book, search, search_count, search_id
+
+
+class RegistrationForm(FlaskForm):
+    author = StringField(validators=[InputRequired()])
+    title = StringField(validators=[InputRequired()])
+
+
+class RegistrationForms(FlaskForm):
+    author = StringField(validators=[InputRequired()])
+
 
 app: Flask = Flask(__name__)
 
@@ -37,11 +51,39 @@ def all_books() -> str:
     )
 
 
-@app.route('/books/form')
+@app.route('/books/form', methods=['GET', 'POST'])
 def get_books_form() -> str:
-    return render_template('add_book.html')
+    form = RegistrationForm()
+    if request.method == 'POST':
+        if form.validate_on_submit():
+            title, author = form.title.data, form.author.data
+            add_book(title=title, author=author)
+        return redirect(url_for('all_books'), 301)
+    else:
+        return render_template('add_book.html')
+
+
+@app.route('/books/search', methods=['GET', 'POST'])
+def author_search():
+    form = RegistrationForms()
+    if request.method == 'POST':
+        if form.validate_on_submit():
+            author = form.author.data
+            return render_template(
+                'index.html',
+                books=search(author),
+            )
+    else:
+        return render_template('search_author.html')
+
+
+@app.route('/books/<int:id_book>')
+def count_search_books(id_book):
+    search_count()
+    return render_template('description.html', book=search_id(id_book))
 
 
 if __name__ == '__main__':
     init_db(DATA)
+    app.config["WTF_CSRF_ENABLED"] = False
     app.run(debug=True)
