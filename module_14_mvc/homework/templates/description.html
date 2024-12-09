@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Books:</h1>
+{% if book %}
+<table class="customTable">
+    <thead>
+    <tr>
+        <th>Description</th>
+        <th>Number of requests</th>
+        </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>
+            {% if not book[0] %}
+                Empty description
+            {% else %}
+                {{ book[0] }}
+            {% endif %}
+        </td>
+        <td>
+            {{ book[1] }}
+        </td>
+    </tr>
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

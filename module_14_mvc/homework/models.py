@@ -59,7 +59,7 @@ def get_all_books() -> List[Book]:
         cursor: sqlite3.Cursor = conn.cursor()
         cursor.execute(
             """
-            SELECT * from `table_books`
+            SELECT id, author, title, count from `table_books`
             """
         )
 
@@ -75,16 +75,34 @@ def add_book(title: str, author: str) -> None:
         """, (title, author))
 
 
-
 def search(author) -> List[Book]:
     with sqlite3.connect('table_books.db') as conn:
         count_up(search.__name__, author)
         cursor: sqlite3.Cursor = conn.cursor()
         cursor.execute(f"""
-        SELECT * FROM 'table_books'
+        SELECT id, title, author, count FROM 'table_books'
         WHERE author LIKE '%{author}%'
         """)
         return [Book(*row) for row in cursor.fetchall()]
+
+
+def search_id(id_book):
+    with sqlite3.connect('table_books.db') as conn:
+        cursor: sqlite3.Cursor = conn.cursor()
+        cursor.execute("""
+        SELECT name FROM pragma_table_info('table_books')
+        """)
+        res = cursor.fetchall()
+        if ('description',) not in res:
+            cursor.execute("""
+            ALTER TABLE table_books ADD COLUMN description TEXT;
+            """)
+        cursor.execute(f"""
+        SELECT description, count FROM table_books WHERE id LIKE '%{id_book}%'
+        """)
+        ret = cursor.fetchone()
+        return ret
+
 
 
 def search_count():
@@ -111,4 +129,4 @@ def count_up(fromm, name):
             cursor.execute(f"""
             UPDATE table_books SET count = count + 1
             WHERE author LIKE ?
-            """, (name, ))
+            """, (name,))
