@@ -14,9 +14,9 @@ def get_room():
     DELETE - удаление комнаты
     """
     if request.method == 'GET':
-        with sqlite3.connect('rooms.db') as conn:
+        with sqlite3.connect('rooms_new.db') as conn:
             cursor = conn.cursor()
-            cursor.execute('SELECT * FROM rooms')
+            cursor.execute('SELECT * FROM rooms WHERE booked = 0')
             rooms = cursor.fetchall()
             data = json.dumps({'rooms': [
                 {'roomId': room[0], 'floor': room[1], 'guestNum': room[2], 'beds': room[3], 'price': room[4]}
@@ -24,7 +24,7 @@ def get_room():
         return json.loads(data), 200
     elif request.method == 'POST':
         data = request.json
-        with sqlite3.connect('rooms.db') as conn:
+        with sqlite3.connect('rooms_new.db') as conn:
             cursor = conn.cursor()
             cursor.execute("""
                 INSERT INTO rooms (floor, beds, guestNum, price) VALUES (?, ?, ?, ?)
@@ -34,7 +34,7 @@ def get_room():
     elif request.method == 'DELETE':
         data = request.json
         room_id = data['roomId']
-        with sqlite3.connect('rooms.db') as conn:
+        with sqlite3.connect('rooms_new.db') as conn:
             cursor = conn.cursor()
             cursor.execute('SELECT * FROM rooms WHERE roomId = ?', (room_id,))
             room = cursor.fetchone()
@@ -54,7 +54,7 @@ def booking():
     DELETE - удаление бронирования
     """
     if request.method == 'GET':
-        with sqlite3.connect('rooms.db') as conn:
+        with sqlite3.connect('rooms_new.db') as conn:
             cursor = conn.cursor()
             cursor.execute("""
             SELECT * FROM booking
@@ -68,7 +68,7 @@ def booking():
     elif request.method == 'POST':
         data = request.json
         room_id = data['roomId']
-        with sqlite3.connect('rooms.db') as conn:
+        with sqlite3.connect('rooms_new.db') as conn:
             cursor = conn.cursor()
             cursor.execute('SELECT * FROM rooms WHERE roomId = ?', (room_id,))
             room = cursor.fetchone()
@@ -78,7 +78,7 @@ def booking():
             INSERT INTO booking (floor, beds, guestNum, price, id) VALUES (?, ?, ?, ?, ?)
             """, (room[1], room[2], room[3], room[4], room[0]))
             cursor.execute("""
-            DELETE FROM rooms WHERE roomId = ?
+            UPDATE rooms SET booked = 1 WHERE roomId = ?
             """, (room_id,))
             response = json.dumps({
                 'success': True,
@@ -94,15 +94,15 @@ def booking():
     elif request.method == 'DELETE':
         data = request.json
         room_id = data['roomId']
-        with sqlite3.connect('rooms.db') as conn:
+        with sqlite3.connect('rooms_new.db') as conn:
             cursor = conn.cursor()
             cursor.execute('SELECT * FROM booking WHERE id = ?', (room_id,))
             room = cursor.fetchone()
             if room is None:
                 return jsonify(error='Room not booking'), 404
             cursor.execute("""
-                        INSERT INTO rooms (floor, beds, guestNum, price) VALUES (?, ?, ?, ?)
-                        """, (room[0], room[1], room[2], room[3]))
+                        UPDATE rooms SET booked = 0 WHERE roomId = ?
+                        """, (room_id,))
             cursor.execute("""
                         DELETE FROM booking WHERE id = ?
                         """, (room_id,))
@@ -110,7 +110,7 @@ def booking():
 
 
 if "__main__" == __name__:
-    with sqlite3.connect('rooms.db') as conn:
+    with sqlite3.connect('rooms_new.db') as conn:
         cursor = conn.cursor()
         cursor.executescript("""
                 CREATE TABLE IF NOT EXISTS 'booking'(
@@ -125,7 +125,8 @@ if "__main__" == __name__:
             floor INTEGER,
             guestNum INTEGER,
             beds INTEGER,
-            price INTEGER
+            price INTEGER,
+            booked INTEGER
         )
         """)
     app.run(debug=True)
