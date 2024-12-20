@@ -32,10 +32,10 @@ class Book:
 
 @dataclass
 class AuthorName:
-    author_id: Optional[int]
     first_name: str
     last_name: str
     middle_name: str = None
+    author_id: Optional[int] = None
 
     def __getitem__(self, item: str) -> Union[int, str]:
         return getattr(self, item)
@@ -136,6 +136,19 @@ def add_book(book: Book) -> Book:
         book.id = cursor.lastrowid
         return book
 
+
+def add_author(author: AuthorName) -> AuthorName:
+    with sqlite3.connect(DATABASE_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            f"""
+            INSERT INTO `{AUTHOR_TABLE_NAME}` 
+            (first_name, last_name, middle_name) VALUES (?, ?, ?)
+            """,
+            (author.first_name, author.last_name, author.middle_name)
+        )
+        author.author_id = cursor.lastrowid
+        return author
 
 def get_book_by_id(book_id: int) -> Optional[Book]:
     with sqlite3.connect(DATABASE_NAME) as conn:

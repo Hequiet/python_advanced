@@ -17,7 +17,7 @@ class BookSchema(Schema):
             )
 
     @post_load
-    def create_book(self, data: dict) -> Book:
+    def create_book(self, data: dict, **kwargs) -> Book:
         return Book(**data)
 
 class AuthorSchema(Schema):
@@ -27,5 +27,5 @@ class AuthorSchema(Schema):
     middle_name = fields.Str()
 
     @post_load
-    def create_author(self, data: dict) -> AuthorName:
+    def create_author(self, data: dict, **kwargs) -> AuthorName:
         return AuthorName(**data)

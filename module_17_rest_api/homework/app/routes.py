@@ -9,6 +9,7 @@ from models import (
     get_all_authors,
     init_db,
     add_book,
+    add_author
 )
 from schemas import BookSchema, AuthorSchema
 
@@ -37,8 +38,25 @@ class AuthorList(Resource):
         schema = AuthorSchema()
         return schema.dump(get_all_authors(), many=True), 200
 
+    def post(self) -> tuple[dict, int]:
+        data = request.json
+        schema = AuthorSchema()
+        try:
+            author = schema.load(data)
+        except ValidationError as exc:
+            return exc.messages, 400
+        author = add_author(author)
+        return schema.dump(author), 201
+
+class BookEditor(Resource):
+    def put(self) -> tuple[dict, int]:
+        data = request.json
+        print(data)
+
+
 api.add_resource(BookList, '/api/books')
 api.add_resource(AuthorList, '/api/authors')
+api.add_resource(BookEditor, '/api/books/<int:id>')
 
 if __name__ == '__main__':
     init_db(initial_records=DATA, initial_autor=AUTHOR_NAME)
