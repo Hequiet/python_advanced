@@ -4,11 +4,13 @@ from marshmallow import ValidationError
 
 from models import (
     DATA,
+    AUTHOR_NAME,
     get_all_books,
+    get_all_authors,
     init_db,
     add_book,
 )
-from schemas import BookSchema
+from schemas import BookSchema, AuthorSchema
 
 app = Flask(__name__)
 api = Api(app)
@@ -30,9 +32,14 @@ class BookList(Resource):
         book = add_book(book)
         return schema.dump(book), 201
 
+class AuthorList(Resource):
+    def get(self) -> tuple[list[dict], int]:
+        schema = AuthorSchema()
+        return schema.dump(get_all_authors(), many=True), 200
 
 api.add_resource(BookList, '/api/books')
+api.add_resource(AuthorList, '/api/authors')
 
 if __name__ == '__main__':
-    init_db(initial_records=DATA)
+    init_db(initial_records=DATA, initial_autor=AUTHOR_NAME)
     app.run(debug=True)

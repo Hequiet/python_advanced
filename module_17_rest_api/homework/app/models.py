@@ -1,57 +1,102 @@
 import sqlite3
 from dataclasses import dataclass
+from os.path import exists
 from typing import Optional, Union, List, Dict
 
 DATA = [
-    {'id': 0, 'title': 'A Byte of Python', 'author': 'Swaroop C. H.'},
-    {'id': 1, 'title': 'Moby-Dick; or, The Whale', 'author': 'Herman Melville'},
-    {'id': 3, 'title': 'War and Peace', 'author': 'Leo Tolstoy'},
+    {'id': 0, 'title': 'A Byte of Python', 'author': 1},
+    {'id': 1, 'title': 'Moby-Dick; or, The Whale', 'author': 2},
+    {'id': 3, 'title': 'War and Peace', 'author': 3},
+]
+
+AUTHOR_NAME = [
+    {'id': 0, 'first_name': 'Chitlur', 'last_name': 'Swaroop', 'middle_name': None},
+    {'id': 1, 'first_name': 'Herman', 'last_name': 'Melville', 'middle_name': None},
+    {'id': 2, 'first_name': 'Leo', 'last_name': 'Tolstoy', 'middle_name': 'Nikolaevich'}
 ]
 
 DATABASE_NAME = 'table_books.db'
 BOOKS_TABLE_NAME = 'books'
+AUTHOR_TABLE_NAME = 'author'
 
 
 @dataclass
 class Book:
     title: str
-    author: str
+    author: int
     id: Optional[int] = None
 
     def __getitem__(self, item: str) -> Union[int, str]:
         return getattr(self, item)
 
 
-def init_db(initial_records: List[Dict]) -> None:
+@dataclass
+class AuthorName:
+    author_id: Optional[int]
+    first_name: str
+    last_name: str
+    middle_name: str = None
+
+    def __getitem__(self, item: str) -> Union[int, str]:
+        return getattr(self, item)
+
+
+def init_db(initial_records: List[Dict], initial_autor: List[Dict]) -> None:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
-        cursor.execute(
-            f"""
+        cursor.execute(f"""
             SELECT name FROM sqlite_master
-            WHERE type='table' AND name='{BOOKS_TABLE_NAME}';
-            """
-        )
+            WHERE type='table' AND name='{AUTHOR_TABLE_NAME}';
+        """)
         exists = cursor.fetchone()
         if not exists:
             cursor.executescript(
                 f"""
-                CREATE TABLE `{BOOKS_TABLE_NAME}`(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT, 
-                    title TEXT,
-                    author TEXT
-                );
-                """
+                                CREATE TABLE `{AUTHOR_TABLE_NAME}`(
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT, 
+                                    first_name TEXT NOT NULL,
+                                    last_name TEXT NOT NULL,
+                                    middle_name TEXT
+                                );
+                                """
             )
             cursor.executemany(
                 f"""
-                INSERT INTO `{BOOKS_TABLE_NAME}`
-                (title, author) VALUES (?, ?)
-                """,
+                                INSERT INTO `{AUTHOR_TABLE_NAME}`
+                                (first_name, last_name, middle_name) VALUES (?, ?, ?)
+                                """,
                 [
-                    (item['title'], item['author'])
-                    for item in initial_records
+                    (item['first_name'], item['last_name'], item['middle_name'])
+                    for item in initial_autor
                 ]
             )
+            cursor.execute(
+                f"""
+                SELECT name FROM sqlite_master
+                WHERE type='table' AND name='{BOOKS_TABLE_NAME}';
+                """
+            )
+            exists = cursor.fetchone()
+            if not exists:
+                cursor.executescript(
+                    f"""
+                    CREATE TABLE `{BOOKS_TABLE_NAME}`(
+                        id INTEGER PRIMARY KEY AUTOINCREMENT, 
+                        title TEXT,
+                        author INTEGER REFERENCES {AUTHOR_TABLE_NAME} (id) ON DELETE CASCADE
+                    );
+                    """
+                )
+                cursor.executemany(
+                    f"""
+                    INSERT INTO `{BOOKS_TABLE_NAME}`
+                    (title, author) VALUES (?, ?)
+                    """,
+                    [
+                        (item['title'], item['author'])
+                        for item in initial_records
+                    ]
+                )
 
 
 def _get_book_obj_from_row(row: tuple) -> Book:
@@ -64,6 +109,18 @@ def get_all_books() -> list[Book]:
         cursor.execute(f'SELECT * FROM `{BOOKS_TABLE_NAME}`')
         all_books = cursor.fetchall()
         return [_get_book_obj_from_row(row) for row in all_books]
+
+
+def _get_author_obj_from_row(row: tuple) -> AuthorName:
+    return AuthorName(author_id=row[0], first_name=row[1], last_name=row[2], middle_name=row[3])
+
+
+def get_all_authors() -> list[AuthorName]:
+    with sqlite3.connect(DATABASE_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute(f'SELECT * FROM `{AUTHOR_TABLE_NAME}`')
+        all_authors = cursor.fetchall()
+        return [_get_author_obj_from_row(row) for row in all_authors]
 
 
 def add_book(book: Book) -> Book:
