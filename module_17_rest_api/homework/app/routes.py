@@ -124,7 +124,7 @@ class BookEditor(Resource):
         :return: Словарь с успешным обновлением
         """
         data = request.json
-        schema = BookSchema()
+        schema = BookSchema()  # TODO удобно добавить параметр partial=True
         required_book = schema.dump(get_book_by_id(id_book))
         for key, values in data.items():
             required_book[key] = values
