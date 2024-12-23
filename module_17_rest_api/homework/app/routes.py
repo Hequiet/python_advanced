@@ -1,9 +1,6 @@
-from sqlite3 import IntegrityError
-
 from flask import Flask, request
 # from flask_restful import Api, Resource
 from flask_restx import Api, Resource, abort
-from jsonschema.benchmarks.subcomponents import schema
 from marshmallow import ValidationError
 
 from models import (
@@ -12,15 +9,17 @@ from models import (
     AUTHOR_NAME,
     get_all_books,
     get_all_authors,
+    get_author_by_id,
     init_db,
     add_book,
     get_book_by_id,
     delete_book_by_id,
+    delete_author_by_id,
+    update_book_by_id,
     add_author
 )
-from module_10_db1.homework.hw2.Analizator import data_collection
-from module_17_rest_api.homework.app.models import update_book_by_id
-from schemas import BookSchema, AuthorSchema
+
+from schemas import BookSchema, AuthorSchema, BookByAuthorSchema
 
 app = Flask(__name__)
 api = Api(app)
@@ -114,7 +113,7 @@ class BookEditor(Resource):
                                         f'Check the book list and enter the existing book identification number')
         else:
             delete_book_by_id(id_book)
-            return {'success': 'book deleted'}, 201
+            return {'success': 'book deleted'}, 200
 
     def patch(self, id_book) -> tuple[dict, int]:
         """
@@ -133,10 +132,35 @@ class BookEditor(Resource):
         update_book_by_id(edit_book)
         return {'success': 'book updated'}, 201
 
+class AuthorEditor(Resource):
+    def get(self, id_author):
+        """
+        Метод для просмотра всех книг автора
+        :param id_author: ID автора
+        :return: Список со словарем авторов или ошибку 409
+        """
+        schema = BookByAuthorSchema()
+        data = get_author_by_id(id_author)
+        if len(data) == 0:
+            return abort(409, Key_error=f'author id={id_author} not found.')
+        return schema.dump(data, many=True), 200
+
+    def delete(self, id_author) -> tuple[dict, int]:
+        """
+        Метод удаляющий запись с БД
+        :param id_author: ID автора
+        :return: Словарь с удачным удалением или ошибку 409
+        """
+        data = get_author_by_id(id_author)
+        if len(data) == 0:
+            return abort(409, Key_error=f'author id={id_author} not found.')
+        delete_author_by_id(id_author)
+        return {'success': 'book deleted'}, 200
 
 api.add_resource(BookList, '/api/books')
 api.add_resource(AuthorList, '/api/authors')
 api.add_resource(BookEditor, '/api/books/<int:id_book>')
+api.add_resource(AuthorEditor, '/api/authors/<int:id_author>')
 
 if __name__ == '__main__':
     init_db(initial_records=DATA, initial_autor=AUTHOR_NAME)

@@ -1,6 +1,5 @@
 import sqlite3
 from dataclasses import dataclass
-from os.path import exists
 from typing import Optional, Union, List, Dict
 
 DATA = [
@@ -41,6 +40,19 @@ class AuthorName:
         return getattr(self, item)
 
 
+@dataclass
+class BookByAuthor:
+    id_book: int
+    id_author: int
+    title: str
+    first_name: str
+    last_name: str
+    middle_name: str = None
+
+    def __getitem__(self, item: str) -> Union[int, str]:
+        return getattr(self, item)
+
+
 def init_db(initial_records: List[Dict], initial_autor: List[Dict]) -> None:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
@@ -50,6 +62,7 @@ def init_db(initial_records: List[Dict], initial_autor: List[Dict]) -> None:
         """)
         exists = cursor.fetchone()
         if not exists:
+
             cursor.executescript(
                 f"""
                                 CREATE TABLE `{AUTHOR_TABLE_NAME}`(
@@ -115,6 +128,11 @@ def _get_author_obj_from_row(row: tuple) -> AuthorName:
     return AuthorName(author_id=row[0], first_name=row[1], last_name=row[2], middle_name=row[3])
 
 
+def _get_book_by_author_from_row(row: tuple) -> BookByAuthor:
+    return BookByAuthor(id_book=row[0], title=row[1], first_name=row[2],
+                        middle_name=row[3], last_name=row[4], id_author=row[5])
+
+
 def get_all_authors() -> list[AuthorName]:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
@@ -149,6 +167,7 @@ def add_author(author: AuthorName) -> AuthorName:
         )
         author.author_id = cursor.lastrowid
         return author
+
 
 def get_book_by_id(book_id: int) -> Optional[Book]:
     with sqlite3.connect(DATABASE_NAME) as conn:
@@ -203,3 +222,27 @@ def get_book_by_title(book_title: str) -> Optional[Book]:
         book = cursor.fetchone()
         if book:
             return _get_book_obj_from_row(book)
+
+
+
+def get_author_by_id(author_id: int):
+    with sqlite3.connect(DATABASE_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute(f"""
+            SELECT b.id, b.title, a.first_name, a.middle_name, a.last_name, a.id FROM books b
+            JOIN author a ON b.author = a.id
+            WHERE b.author = ?
+        """, (author_id,))
+        author = cursor.fetchall()
+        return [_get_book_by_author_from_row(row) for row in author]
+
+
+def delete_author_by_id(author_id: int):
+    with sqlite3.connect(DATABASE_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+                    PRAGMA foreign_keys=1
+                    """)
+        cursor.execute(f"""
+        DELETE FROM {AUTHOR_TABLE_NAME} WHERE id = ?
+        """, (author_id,))
