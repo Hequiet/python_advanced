@@ -1,14 +1,25 @@
 from flask import Flask, request
-from flask_restful import Api, Resource
+# from flask_restful import Api, Resource
+from flask_restx import Api, Resource, abort
 from marshmallow import ValidationError
 
 from models import (
     DATA,
+    Book,
+    AUTHOR_NAME,
     get_all_books,
+    get_all_authors,
+    get_author_by_id,
     init_db,
     add_book,
+    get_book_by_id,
+    delete_book_by_id,
+    delete_author_by_id,
+    update_book_by_id,
+    add_author
 )
-from schemas import BookSchema
+
+from schemas import BookSchema, AuthorSchema, BookByAuthorSchema
 
 app = Flask(__name__)
 api = Api(app)
@@ -16,10 +27,18 @@ api = Api(app)
 
 class BookList(Resource):
     def get(self) -> tuple[list[dict], int]:
+        """
+        Метод для получения списка книг
+        :return:Список словарей книг
+        """
         schema = BookSchema()
         return schema.dump(get_all_books(), many=True), 200
 
     def post(self) -> tuple[dict, int]:
+        """
+        Метод для добавления книги. Данные передаются в формате {"title": str, "author": int}
+        :return: Словарь книги
+        """
         data = request.json
         schema = BookSchema()
         try:
@@ -31,8 +50,118 @@ class BookList(Resource):
         return schema.dump(book), 201
 
 
+class AuthorList(Resource):
+    def get(self) -> tuple[list[dict], int]:
+        """
+        Метод для получения списка авторов
+        :return: Список словарей с ФИО автора и его ID
+        """
+        schema = AuthorSchema()
+        return schema.dump(get_all_authors(), many=True), 200
+
+    def post(self) -> tuple[dict, int]:
+        """
+        Метод для добавления автора. Данные проверяются на правильность записи
+        :return: Список со словарем автора
+        """
+        data = request.json
+        schema = AuthorSchema()
+        try:
+            author = schema.load(data)
+        except ValidationError as exc:
+            return exc.messages, 400
+        author = add_author(author)
+        return schema.dump(author), 201
+
+
+class BookEditor(Resource):
+    def get(self, id_book) -> tuple[dict, int]:
+        """
+        Метод для получения информации по книге
+        :param id_book: ID книги
+        :return: Список со словарем книги
+        """
+        schema = BookSchema()
+        return schema.dump(get_book_by_id(id_book)), 200
+
+    def put(self, id_book) -> tuple[dict, int]:
+        """
+        Метод для обновления книги. Сначала проверяет наличие книги в БД и при ее отсутствии выводит ошибку 409.
+        Иначе обновляет данные переданные в формате {"title": str, "author": int}
+        :param id_book: ID книги
+        :return: Словарь с ошибкой либо с успешным обновлением
+        """
+        data = request.json
+        book = Book(id=id_book, title=data['title'], author=data['author'])
+        if get_book_by_id(id_book) is None:
+            return abort(409, Key_error=f'book id={id_book} not found.'
+                                        f'Check the book list and enter the existing book identification number')
+        else:
+            update_book_by_id(book)
+            return {'success': 'book updated'}, 201
+
+    def delete(self, id_book) -> tuple[dict, int]:
+        """
+        Метод для удаления книги. Сначала проверяет наличие книги в БД и при ее отсутствии выводит ошибку 409.
+        Иначе удаляет книгу из БД
+        :param id_book: ID книги
+        :return: Словарь с ошибкой либо с успешным удалением
+        """
+
+        if get_book_by_id(id_book) is None:
+            return abort(409, Key_error=f'book {id_book} not found.'
+                                        f'Check the book list and enter the existing book identification number')
+        else:
+            delete_book_by_id(id_book)
+            return {'success': 'book deleted'}, 200
+
+    def patch(self, id_book) -> tuple[dict, int]:
+        """
+        Метод для частичного обновления данных в БД. Сначала находит книгу в БД.
+        Затем меняет в ней переданные параметры, делает новый объект класса Book и UPDATE-ит данные в БД
+        новым классом
+        :param id_book: ID книги
+        :return: Словарь с успешным обновлением
+        """
+        data = request.json
+        schema = BookSchema()  # TODO удобно добавить параметр partial=True
+        required_book = schema.dump(get_book_by_id(id_book))
+        for key, values in data.items():
+            required_book[key] = values
+        edit_book = Book(**required_book)
+        update_book_by_id(edit_book)
+        return {'success': 'book updated'}, 201
+
+class AuthorEditor(Resource):
+    def get(self, id_author):
+        """
+        Метод для просмотра всех книг автора
+        :param id_author: ID автора
+        :return: Список со словарем авторов или ошибку 409
+        """
+        schema = BookByAuthorSchema()
+        data = get_author_by_id(id_author)
+        if len(data) == 0:
+            return abort(409, Key_error=f'author id={id_author} not found.')
+        return schema.dump(data, many=True), 200
+
+    def delete(self, id_author) -> tuple[dict, int]:
+        """
+        Метод удаляющий запись с БД
+        :param id_author: ID автора
+        :return: Словарь с удачным удалением или ошибку 409
+        """
+        data = get_author_by_id(id_author)
+        if len(data) == 0:
+            return abort(409, Key_error=f'author id={id_author} not found.')
+        delete_author_by_id(id_author)
+        return {'success': 'book deleted'}, 200
+
 api.add_resource(BookList, '/api/books')
+api.add_resource(AuthorList, '/api/authors')
+api.add_resource(BookEditor, '/api/books/<int:id_book>')
+api.add_resource(AuthorEditor, '/api/authors/<int:id_author>')
 
 if __name__ == '__main__':
-    init_db(initial_records=DATA)
+    init_db(initial_records=DATA, initial_autor=AUTHOR_NAME)
     app.run(debug=True)
