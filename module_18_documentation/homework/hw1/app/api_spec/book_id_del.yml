@@ -1,0 +1,11 @@
+tags:
+  - books/<id>
+parameters:
+  - name: id_book
+    in: path
+    type: integer
+responses:
+  200:
+    description: Book deleted
+  409:
+    description: Key_error - Author with ID like this not found or not have book.

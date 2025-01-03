@@ -30,6 +30,6 @@ if __name__ == '__main__':
     client = BookClient()
     client.session.post(
         client.URL,
-        data=json.dumps({'title': '123', 'author': 'name'}),
+        data=json.dumps({'title': '124', 'author': 'name'}),
         headers={'content-type': 'application/json'}
     )
