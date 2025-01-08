@@ -1,0 +1,13 @@
+tags:
+  - books/<id>
+parameters:
+  - name: id_book
+    in: path
+    type: integer
+responses:
+  200:
+    description: Books data
+    schema:
+      type: array
+      items:
+        $ref: '#/definitions/Book'
