@@ -1,14 +1,14 @@
+import inspect
 import json
+import os
+
 from flask import Flask, request
 from apispec.ext.marshmallow import MarshmallowPlugin
 from apispec_webframeworks.flask import FlaskPlugin
 from flasgger import APISpec, Swagger
-# from flask_restful import Api, Resource
 from flask_restx import Api, Resource, abort
 from marshmallow import ValidationError
 from flasgger import swag_from
-from api_spec.author_get import get_dict, post_dict, get_id_dict, del_id_dict
-
 
 from models import (
     DATA,
@@ -45,6 +45,42 @@ spec = APISpec(
 
 swagger = Swagger(app)
 
+
+def swag_from_json(path: str):
+    def resolve_path(function, filepath):
+        try:
+            from pathlib import Path
+            if isinstance(filepath, Path):
+                filepath = str(filepath)
+        except ImportError:
+            pass
+        if not filepath.startswith('/'):
+            if not hasattr(function, 'root_path'):
+                function.root_path = get_root_path(function)
+            res = os.path.join(function.root_path, filepath)
+            return res
+        return filepath
+
+    def get_root_path(obj):
+        """
+        Get file path for object and returns its dirname
+        """
+        try:
+            filename = os.path.abspath(obj.__globals__['__file__'])
+        except (KeyError, AttributeError):
+            if getattr(obj, '__wrapped__', None):
+                # decorator package has been used in view
+                return get_root_path(obj.__wrapped__)
+            filename = inspect.getfile(obj)
+        return os.path.dirname(filename)
+
+    def decorator(func):
+        with open(resolve_path(func, path), 'r') as f:
+            return swag_from(json.loads(f.read()))(func)
+
+    return decorator
+
+
 class BookList(Resource):
     @swag_from('api_spec/book_get.yml')
     def get(self) -> tuple[list[dict], int]:
@@ -73,7 +109,7 @@ class BookList(Resource):
 
 
 class AuthorList(Resource):
-    @swag_from(get_dict)
+    @swag_from_json('api_spec/api_spec_json/get.json')
     def get(self) -> tuple[list[dict], int]:
         """
         Метод для получения списка авторов
@@ -82,7 +118,7 @@ class AuthorList(Resource):
         schema = AuthorSchema()
         return schema.dump(get_all_authors(), many=True), 200
 
-    @swag_from(post_dict)
+    @swag_from_json('api_spec/api_spec_json/post.json')
     def post(self) -> tuple[dict, int]:
         """
         Метод для добавления автора. Данные проверяются на правильность записи
@@ -142,6 +178,7 @@ class BookEditor(Resource):
         else:
             delete_book_by_id(id_book)
             return {'success': 'book deleted'}, 200
+
     @swag_from('api_spec/book_id_patch.yml')
     def patch(self, id_book) -> tuple[dict, int]:
         """
@@ -154,13 +191,13 @@ class BookEditor(Resource):
         data = request.json
         schema = BookPatchSchema()
         updated_book = schema.load(data)
-        book_patch = BookPatch(id=id_book, title=updated_book['title'], author=updated_book['author'] )
+        book_patch = BookPatch(id=id_book, title=updated_book['title'], author=updated_book['author'])
         update_book_by_id_patch(schema.dump(book_patch))
         return {'success': 'book updated'}, 201
 
 
 class AuthorEditor(Resource):
-    @swag_from(get_id_dict)
+    @swag_from_json("api_spec/api_spec_json/get_by_ip.json")
     def get(self, id_author):
         """
         Метод для просмотра всех книг автора
@@ -173,7 +210,7 @@ class AuthorEditor(Resource):
             return abort(409, Key_error=f'author id={id_author} not found or not have book.')
         return schema.dump(data, many=True), 200
 
-    @swag_from(del_id_dict)
+    @swag_from_json("api_spec/api_spec_json/del_by_ip.json")
     def delete(self, id_author) -> tuple[dict, int]:
         """
         Метод удаляющий запись с БД
@@ -185,12 +222,6 @@ class AuthorEditor(Resource):
             return abort(409, Key_error=f'author id={id_author} not found or not have book.')
         delete_author_by_id(id_author)
         return {'success': 'book deleted'}, 200
-
-
-# template = spec.to_flasgger(
-#     app,
-#     definitions=[BookSchema],
-# )
 
 
 
