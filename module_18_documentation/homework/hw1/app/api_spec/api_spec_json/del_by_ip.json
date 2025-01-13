@@ -1,0 +1,21 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "id_author",
+      "type": "integer",
+      "required": "True"
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Author deleted"
+    },
+    "409": {
+      "description": "Key_error: Author with ID like this not found or not have book."
+    }
+  },
+  "tags": [
+    "authors/<id>"
+  ]
+}

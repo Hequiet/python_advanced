@@ -1,0 +1,47 @@
+{
+  "definitions": {
+    "BookByAuthorSchema": {
+      "properties": {
+        "id_author": {
+          "type": "integer",
+          "readOnly": "True"
+        },
+        "book_id": {
+          "type": "integer",
+          "readOnly": "True"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "middle_name": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "id_author",
+      "type": "integer",
+      "required": "True"
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Shows the author by id",
+      "schema": {
+        "$ref": "#/definitions/BookByAuthorSchema"
+      }
+    },
+    "409": {
+      "description": "Key_error: Author with ID like this not found or not have book."
+    }
+  },
+  "tags": [
+    "authors/<id>"
+  ]
+}

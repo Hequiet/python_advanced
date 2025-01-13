@@ -1,0 +1,33 @@
+definitions:
+  Book:
+    properties:
+      id:
+        type: integer
+        readOnly: true
+      author:
+        type: integer
+      title:
+        type: string
+    required:
+      - author
+      - title
+    type: object
+  BookPatchSchema:
+    properties:
+      id:
+        type: integer
+        readOnly: true
+      author:
+        type: integer
+      title:
+        type: string
+    type: object
+tags:
+  - books
+responses:
+  200:
+    description: Books data
+    schema:
+      type: array
+      items:
+        $ref: '#/definitions/Book'

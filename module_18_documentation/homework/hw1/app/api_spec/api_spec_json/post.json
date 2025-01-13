@@ -1,0 +1,22 @@
+{
+  "parameters": [
+    {
+      "in": "body",
+      "name": "author params",
+      "schema": {
+        "$ref": "#/definitions/Author"
+      }
+    }
+  ],
+  "responses": {
+    "201": {
+      "description": "Add the author",
+      "schema": {
+        "$ref": "#/definitions/Author"
+      }
+    }
+  },
+  "tags": [
+    "authors"
+  ]
+}

@@ -1,0 +1,14 @@
+tags:
+  - books
+parameters:
+  - in: body
+    name: Book param
+    schema:
+      $ref: '#/definitions/Book'
+responses:
+  201:
+    description: Book created
+    schema:
+      $ref: '#/definitions/Book'
+  400:
+    description: Validation Error
