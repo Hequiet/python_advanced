@@ -126,6 +126,8 @@ class StudentAvgScore(Resource):
 class Debtor(Resource):
     def get(self):
         result = session.query(ReceivingBooks).all()
+        # TODO после добавления "выражения" в модель, попробуйте сразу одним запросом получить должников, без
+        #  "фильтрации" на python как ниже в for
         day_list = list()
 
         for row in result:
