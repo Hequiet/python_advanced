@@ -1,6 +1,7 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Dict, Any, Union
 
+import sqlalchemy
 from flask import Flask
 from flask_restx import Api
 from sqlalchemy import Column, Integer, String, Date, Float, Boolean, create_engine
@@ -98,6 +99,14 @@ class ReceivingBooks(Base):
                 return result.days, False
         except ValueError as e:
             return result.days, False
+
+    @count_date_with_book.expression
+    def count_date_with_book(cls):
+        """Количество дней, которое читатель держит/держал книгу у себя"""
+        end_date = sqlalchemy.case(
+            (cls.date_to_return != None, cls.date_to_return),
+            else_=sqlalchemy.func.now())
+        return sqlalchemy.func.julianday(end_date) - sqlalchemy.func.julianday(cls.date_of_issue)
 
     def __repr__(self):
         return (f"ID книги {self.book_id}, ID студента {self.student_id},"

@@ -125,16 +125,11 @@ class StudentAvgScore(Resource):
 
 class Debtor(Resource):
     def get(self):
-        result = session.query(ReceivingBooks).all()
-        # TODO после добавления "выражения" в модель, попробуйте сразу одним запросом получить должников, без
-        #  "фильтрации" на python как ниже в for
+        results = session.query(ReceivingBooks).filter(ReceivingBooks.count_date_with_book > 14).all()
         day_list = list()
-
-        for row in result:
-            count_days = row.count_date_with_book
-            if count_days[0] > 14:
-                day_list.append({f'Student ID = {row.student_id}':
-                                     f"Держит книгу c ID {row.book_id} - {count_days[0]} дней"})
+        for result in results:
+            day_list.append({f'Student ID = {result.student_id}':
+                                     f"Держит книгу c ID {result.book_id} - {result.count_date_with_book[0]} дней"})
         return day_list
 
 
