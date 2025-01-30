@@ -100,6 +100,12 @@ class BookList(Resource):
             product_as_dict = product.to_json()
             products_list.append(product_as_dict)
         return make_response(jsonify(products_list), 200)
+    # TODO используйте схемы (например from flasgger import Schema), тогда весь этот метод мог бы состоять
+    #  из одной строки вроде такой:
+    #  return jsonify(schemas.BookResponseSchema().dump(
+    #         models.session.query(models.Book).all(),
+    #         many=True
+    #     ))
 
     @validate_data()
     @swag_from('api_spec/post_book.yml')
