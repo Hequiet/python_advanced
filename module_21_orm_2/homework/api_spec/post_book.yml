@@ -1,0 +1,34 @@
+definitions:
+  Book:
+    properties:
+      id:
+        type: integer
+        readOnly: true
+      name:
+        type: string
+      count:
+        type: integer
+        default: 1
+      release_data:
+        type: string
+        format: dd-mm-YYYY
+        example: 22-03-2024
+      author_id:
+        type: integer
+    required:
+      - name
+      - release_data
+      - author_id
+    type: object
+tags:
+  - book
+consumes:
+  - multipart/form-data
+parameters:
+  - in: formData
+    name: Book param
+    required: true
+
+responses:
+  201:
+    description: Success
