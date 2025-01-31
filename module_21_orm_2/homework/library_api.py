@@ -6,13 +6,13 @@ import csv
 import sqlalchemy
 from apispec.ext.marshmallow import MarshmallowPlugin
 from apispec_webframeworks.flask import FlaskPlugin
+from flask_restful import fields
 from flask_restx import Resource
 from flask import Flask, jsonify, request, make_response
-
-from flasgger import Swagger, APISpec, swag_from
+from flasgger import Swagger, APISpec, swag_from, Schema
 from sqlalchemy import Float, select, values, event
 from sqlalchemy.sql.functions import concat
-
+from marshmallow import Schema, fields
 from models import Book, Author, Students, ReceivingBooks, api, app, session
 
 spec = APISpec(
@@ -88,24 +88,23 @@ def receive_before_insert(mapper, connection, target):
     validate_phone_number(target.phone)
 
 
+class BookResponseSchema(Schema):
+    id = fields.Int(dump_only=True)
+    name = fields.Str(required=True)
+    count = fields.Int(required=True)
+    release_date = fields.Date(required=True)
+    author_id = fields.Int(required=True)
+
+book_response_schema = BookResponseSchema()
+books_response_schema = BookResponseSchema(many=True)
+
 class BookList(Resource):
     @swag_from('api_spec/get_book.yml')
     def get(self):
         """
         Метод для получения всех книг
         """
-        products = session.query(Book).all()
-        products_list = []
-        for product in products:
-            product_as_dict = product.to_json()
-            products_list.append(product_as_dict)
-        return make_response(jsonify(products_list), 200)
-    # TODO используйте схемы (например from flasgger import Schema), тогда весь этот метод мог бы состоять
-    #  из одной строки вроде такой:
-    #  return jsonify(schemas.BookResponseSchema().dump(
-    #         models.session.query(models.Book).all(),
-    #         many=True
-    #     ))
+        return books_response_schema.dump(session.query(Book).all())
 
     @validate_data()
     @swag_from('api_spec/post_book.yml')
@@ -430,6 +429,7 @@ class AddStudent(Resource):
                                    scholarship=scholarship)
             session.add(new_student)
             session.commit()
+            return {'Success': True}, 200
         except ValueError as err:
             session.rollback()
             return make_response(jsonify({'Error': f'{str(err)}. Необходимый формат +7(9**)-***-**-**'}), 400)
