@@ -1,12 +1,20 @@
 import os
+import re
+from datetime import datetime
 
 from flask import Flask, request, jsonify
 from celery_tasks import blur_single_img, app as celery_app
 from celery import group
+from models import Base, Email, engine, session
 
 app = Flask(__name__)
 UPLOAD_FOLDER = './uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+
+@app.before_request
+def before_request_func():
+    Base.metadata.create_all(engine)
 
 
 @app.route('/blur', methods=['POST'])
@@ -55,6 +63,35 @@ def get_status(group_id):
                 'total': total
             }
         }), 202
+
+
+@app.route('/subscribe', methods=['POST'])
+def subscribe():
+    data = request.get_json()
+    valid_email = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+    if not valid_email.match(data['email']):
+        return jsonify({"Error": "Invalid email"}), 400
+    if session.query(Email).filter(Email.email == data['email']).one_or_none() is None:
+        new_email = Email(email=data['email'], data_to_subscribe=datetime.now())
+        session.add(new_email)
+        session.commit()
+        return jsonify({"Success": f"Email {data['email']} added to subscribe"}), 201
+    else:
+        return jsonify({"Error": "Email already subscribed"}), 409
+
+
+@app.route('/unsubscribe', methods=['POST'])
+def unsubscribe():
+    data = request.get_json()
+    valid_email = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+    if not valid_email.match(data['email']):
+        return jsonify({"Error": "Invalid email"}), 400
+    if session.query(Email).filter(Email.email == data['email']).one_or_none() is None:
+        return jsonify({"Error": "Email not found"}), 404
+    else:
+        session.query(Email).filter(Email.email == data['email']).delete()
+        session.commit()
+        return jsonify({"Success": "Email unsubscribed"}), 200
 
 
 if __name__ == '__main__':
