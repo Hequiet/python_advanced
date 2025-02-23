@@ -1,0 +1,29 @@
+version: '2.20.3'
+services:
+  prometheus:
+    image: prom/prometheus:v2.46.0
+    container_name: prometheus
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prom:/etc/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - '3000:3000'
+    depends_on:
+      - prometheus
+
+  flask-app:
+    build:
+      context: flask_app
+    stop_signal: SIGKILL
+    ports:
+      - '5000:5000'
+    depends_on:
+      - prometheus
