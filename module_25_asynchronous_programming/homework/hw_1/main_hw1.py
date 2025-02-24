@@ -28,17 +28,20 @@ def write_to_disk(content: bytes, id: int):
         print(f'Конец записи {id}')
 
 
-async def get_all_cats():
+async def get_all_cats(CATS_WE_WANT):
 
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(15)) as client:
         tasks = [get_cat(client, i) for i in range(CATS_WE_WANT)]
         return await asyncio.gather(*tasks)
 
 
-def main():
-    res = asyncio.run(get_all_cats())
+def main_hw1(CATS_WE_WANT):
+    start = time.time()
+    res = asyncio.run(get_all_cats(CATS_WE_WANT))
     print(len(res))
-
+    end = time.time() - start
+    print(end)
+    return end
 
 if __name__ == '__main__':
-    main()
+    main_hw1(CATS_WE_WANT)
