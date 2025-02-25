@@ -1,4 +1,4 @@
-import threading
+import concurrent.futures
 import time
 
 import requests
@@ -30,15 +30,13 @@ def write_to_disk(content: bytes, id: int):
 
 
 def get_all_cats(CATS_WE_WANT):
-    threads = []
-    for i in range(CATS_WE_WANT):
-        thread = threading.Thread(target=get_cat, args=(i,))
-        threads.append(thread)
-        thread.start()
-
-    for thread in threads:
-        thread.join()
-
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        futures = [executor.submit(get_cat, i) for i in range(CATS_WE_WANT)]
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                future.result()
+            except Exception as e:
+                print(f'Exception occurred: {e}')
 
 def main_threads(CATS_WE_WANT):
     start = time.time()
