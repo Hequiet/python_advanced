@@ -7,6 +7,7 @@ class RecipeId(BaseModel):
     cooking_time: str = Field(..., description='Cooking time of the recipe in minutes')
     ingredients: str = Field(..., description='Ingredients of the recipe')
     description: str = Field(..., description='Description of the recipe')
+    count_search: int = Field(..., description='Number of times the recipe was searched')
 
 
 class RecipeOut(BaseModel):

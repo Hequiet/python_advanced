@@ -18,7 +18,7 @@ from database import engine, get_async_session
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
-        await conn.run_sync(models.Base.metadata.create_all)
+        await conn.run_sync(models.Recipes.metadata.create_all)
     yield
     await engine.dispose()
 
@@ -53,21 +53,18 @@ async def all_recipes(db: AsyncSession = Depends(get_async_session)) -> List[sch
          )
 async def single_recipe(recipe_id, db: AsyncSession = Depends(get_async_session)) -> schemas.RecipeId:
     try:
-        res = await db.execute(select(models.Recipes.name,
-                                           models.Recipes.cooking_time,
-                                           models.Recipes.ingredients,
-                                           models.Recipes.description)
+        res = await db.execute(select(models.Recipes)
                                     .where(models.Recipes.id == recipe_id))
-        recipe_data = res.one()
-        update_count = (update(models.Recipes)
-                        .where(models.Recipes.id == recipe_id)
-                        .values(count_search=models.Recipes.count_search + 1))
-        await db.execute(update_count)
+        recipe_data = res.scalar_one()
+        recipe_data.count_search += 1
+        db.add(recipe_data)
         await db.commit()
-        recipe_dict = schemas.RecipeId(name=recipe_data[0],
-                                       cooking_time=recipe_data[1],
-                                       ingredients=recipe_data[2],
-                                       description=recipe_data[3])
+        await db.refresh(recipe_data)
+        recipe_dict = schemas.RecipeId(name=recipe_data.name,
+                                       cooking_time=recipe_data.cooking_time,
+                                       ingredients=recipe_data.ingredients,
+                                       description=recipe_data.description,
+                                       count_search=recipe_data.count_search)
         return recipe_dict
     except NoResultFound:
         raise HTTPException(status_code=404, detail="Recipe not found")
