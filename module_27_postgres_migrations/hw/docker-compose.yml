@@ -1,0 +1,32 @@
+version: '3.2'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://admin:admin@db:5432/mydatabase
+    depends_on:
+      - db
+    networks:
+      - app-network
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: mydatabase
+    volumes:
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf
+      - postgresql_logs:/var/log/postgresql
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+  postgresql_logs:
+
+networks:
+  app-network:
+    driver: bridge
