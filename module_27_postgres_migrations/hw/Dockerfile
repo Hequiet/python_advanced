@@ -1,6 +1,6 @@
 # Базовый образ Python
 FROM python:3.9-slim
-
+RUN apt-get update && apt-get install -y iputils-ping
 # Установка рабочей директории внутри контейнера
 WORKDIR /app
 

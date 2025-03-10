@@ -11,7 +11,8 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 app = Flask(__name__)
 
-DATABASE_URL = os.getenv('DATABASE_URL')
+DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql+psycopg2://admin:admin@db:5432/mydatabase')
+# DATABASE_URL ='postgresql+psycopg2://admin:admin@db:5432/mydatabase'
 engine = create_engine(DATABASE_URL, echo=False, connect_args={'client_encoding': 'utf8'})
 Base = declarative_base()
 Session = sessionmaker(bind=engine)
@@ -47,6 +48,8 @@ class Users(Base):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True, nullable=False)
     name = Column(VARCHAR(50), nullable=False)
+    surname = Column(VARCHAR(50))
+    patronomic = Column(VARCHAR(50))
     has_sale = Column(Boolean)
     address = Column(JSON)
     coffee_id = Column(Integer, ForeignKey('coffee.id', onupdate='CASCADE'))
