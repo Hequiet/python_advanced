@@ -1,6 +1,6 @@
 import os
 import models
-from flask_sqlalchemy import SQLAlchemy
+from flask_sqlalchemy import SQLAlchemy, session
 from flask import Flask
 
 db = SQLAlchemy()
