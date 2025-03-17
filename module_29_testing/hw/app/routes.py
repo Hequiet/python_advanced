@@ -1,6 +1,4 @@
 import datetime
-from crypt import methods
-
 from flask import Blueprint, jsonify, request
 from marshmallow import ValidationError
 
@@ -114,7 +112,7 @@ def update_parking():
                 db.session.rollback()
                 return jsonify({'message': str(e)}), 500
             try:
-                parking = Parking.query.get(data.parking_id)
+                parking = db.session.get(Parking, data.parking_id)
                 if parking is None:
                     return jsonify({'message': 'Parking not found'}), 404
                 parking.count_available_places -= 1
@@ -123,6 +121,7 @@ def update_parking():
                 db.session.rollback()
                 return jsonify({'message': str(e)}), 500
             return jsonify({"message": "Parking updated successfully"}), 201
+
     elif request.method == 'DELETE':
         parking_data = request.get_json()
         schema = ParkingOutSchema()
@@ -140,7 +139,7 @@ def update_parking():
         if client_card.credit_card is None:
             return jsonify({"error": "Client not have credit card"}), 404
 
-        parking = Parking.query.get(data.parking_id)
+        parking = db.session.get(Parking, data.parking_id)
         if parking is None:
             return jsonify({'message': 'Parking not found'}), 404
         parking.count_available_places += 1
