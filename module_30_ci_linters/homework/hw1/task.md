@@ -9,7 +9,7 @@
 * Перенесите код задания по FastAPI в новый репозиторий.
 * Настройте для этого репозитория gitlab-ci c линтерами и тестами. Если у вас не получается настроить CI/CD в gitlab, используйте альтернативу — github actions.
 * Исправьте все ошибки от линтеров в коде.
-
+tyjety
 Итак, ваше задание — перенести код прошлой практической работы в новый репозиторий на гитлабе. Не забудьте сделать его публичным. 
 Далее настройте CI таким образом, чтобы он запускался на каждый ПР и на каждый пуш в любую ветку. 
 Подробности запуска CI смотрите в [документации gitlab](https://docs.gitlab.com/ee/ci/jobs/job_control.html#specify-when-jobs-run-with-rules) или в [документации github actions](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#jobsjob_idif).
